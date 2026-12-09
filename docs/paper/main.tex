@@ -112,12 +112,135 @@ Nutrition5k 資料集
 \section{理論基礎與研究方法}
 \label{sec:methods}
 \subsection{問題設定與符號定義}
+設第 $i$ 筆餐點的俯視 RGB 影像為 $I_i$，
+固定影像編碼器產生的特徵為
+$\mathbf{x}_i=\phi(I_i)\in\R^{512}$。
+預測目標依序為整餐熱量、脂肪、碳水化合物與蛋白質，
+記為 $\mathbf{y}_i=(y_{i1},\ldots,y_{i4})$；
+第一項以 kcal 計，其餘三項以 g 計。
+整餐重量記為 $m_i>0$（g），
+每克營養密度為 $\mathbf{q}_i=\mathbf{y}_i/m_i$。
+資料章（第~\ref{sec:data}~節）說明影像、標註與切分。
+
+對食材推論鏈，令 $j=1,\ldots,J$ 為食材字典索引，
+本資料的 $J=555$。
+$a_{ij}\in\{0,1\}$ 表示餐點 $i$ 是否含食材 $j$，
+$w_{ij}\geq0$ 為該食材重量（g），
+$c_{jk}$ 為食材 $j$ 的第 $k$ 項每克營養值。
+字典中的 $c_{jk}$ 是固定換算係數，不由影像模型學習。
+三條路徑都輸出四維整餐預測 $\widehat{\mathbf{y}}_i$，
+但各路徑需要的中間訓練標註不同。
+
 \subsection{共同影像特徵與遷移學習}
+所有路徑使用相同的 $224\times224$ RGB 影像與
+ImageNet 預訓練 ResNet-18。
+移除原分類層後，殘差卷積層與全域平均池化將影像轉成
+512 維向量；這一步是 CNN 擷取影像特徵，
+不是將 $224\times224\times3$ 個像素直接展平成模型輸入。
+編碼器參數固定，沒有使用本資料的營養標籤微調；
+後續 Ridge、神經網路輸出層與食材模型讀取同一組特徵。
+輸入正規化與補邊方式見第~\ref{sec:data}~節。
+固定特徵讓後續比較集中在預測頭及營養組合方式，
+也避免各方法重複訓練整個 CNN。
 \input{sections/model_architecture}
 \subsection{直接預測模型}
+直接路徑以 $\mathbf{x}_i$ 預測整餐四項營養：
+\begin{equation}
+  \widehat{\mathbf{y}}^{\mathrm{D}}_i
+  =\pos{f_{\mathrm{D}}(\mathbf{x}_i)}.
+  \label{eq:direct-head}
+\end{equation}
+其中 $\pos{\cdot}$ 對向量逐項取非負值。
+基本統計模型為多輸出 Ridge：訓練資料的 512 維特徵
+先以該次訓練部分的平均值與標準差標準化，
+再以平方誤差加 $L_2$ 係數懲罰擬合四個目標。
+截距不受懲罰；各驗證餐點的特徵只套用訓練所得的尺度。
+
+延伸實驗將 $f_{\mathrm{D}}$ 換成小型全連接神經網路，
+但仍從相同的 512 維固定特徵直接輸出四個值。
+網路的隱藏層使用線性變換與 ReLU；
+是否加入第二層、Dropout 及正則化強度由對應實驗設定。
+因此「直接預測」描述的是輸出結構，
+Ridge 與神經網路是此結構的兩種預測頭。
+
 \subsection{營養密度與整餐重量分解模型}
+分解路徑先預測總重量及四項每克營養，
+再以兩者乘積得到整餐預測：
+\begin{equation}
+  (\widehat m_i,\widehat{\mathbf q}_i)
+   =\pos{f_{\mathrm{M}}(\mathbf{x}_i)},\qquad
+  \widehat y^{\mathrm{M}}_{ik}=\widehat m_i\widehat q_{ik},
+  \quad k=1,\ldots,4.
+  \label{eq:mass-density-head}
+\end{equation}
+訓練時的密度標籤由 $q_{ik}=y_{ik}/m_i$ 計算，
+只使用訓練餐點的真實重量與營養。
+基本模型以多輸出 Ridge 同時回歸一項重量與四項密度；
+延伸神經網路也輸出相同五個中間量。
+輸出先逐項截為非負，再相乘；
+驗證或測試時不以真實重量代入預測式。
+
+若暫不考慮非負截斷，令重量與密度的預測誤差分別為
+$\Delta m_i=\widehat m_i-m_i$ 與
+$\Delta q_{ik}=\widehat q_{ik}-q_{ik}$，則
+\begin{equation}
+  \widehat y_{ik}-y_{ik}
+  =q_{ik}\Delta m_i+m_i\Delta q_{ik}
+   +\Delta m_i\Delta q_{ik}.
+  \label{eq:mass-density-error}
+\end{equation}
+此恆等式區分重量、密度及交互作用造成的營養誤差，
+適用於分析分解模型，不能只憑中間量較準就推論最終乘積較準。
+
 \subsection{食材辨識與重量估計推論鏈}
+食材鏈先對每種食材建立二元 Logistic 模型，
+由影像特徵估計存在機率
+$p_{ij}=P(a_{ij}=1\mid\mathbf{x}_i)$。
+訓練部分若某食材全為缺席或全為出現，
+則以該部分決定的常數機率替代無法擬合的分類器。
+原版鏈把 $\mathbf{x}_i$ 與 $\mathbf{p}_i$ 串接，
+交由多輸出 Ridge 估計 $J$ 個食材重量；
+負值截成零，訓練部分從未出現的食材亦固定為零。
+最後按食材字典加總：
+\begin{equation}
+  \widehat w_{ij}=\pos{g_j(\mathbf{x}_i,\mathbf{p}_i)},\qquad
+  \widehat y^{\mathrm{C}}_{ik}
+  =\sum_{j=1}^{J}\widehat w_{ij}c_{jk}.
+  \label{eq:ingredient-chain}
+\end{equation}
+此處存在機率是重量迴歸的輸入，
+原版鏈並未再用機率乘重量，也沒有硬性存在門檻。
+因此缺席食材仍可能得到正重量，需在結果中檢查累加偏差。
+
+為避免重量模型在訓練時看到由同一餐點標籤擬合出的分類結果，
+每個外層訓練部分再依群組分成內層折，
+產生該部分餐點的折外食材機率作重量模型輸入；
+外層驗證餐點的機率則由未看過該外層群組的分類器產生。
+真實食材存在與重量只用於訓練監督及明確標示的診斷，
+不作一般驗證預測的輸入。
+另行研究的「食材比例 $\times$ 預測總重」改變重量分配方式，
+須與上述原版鏈分開報告。
+
 \subsection{統計學習比較方法}
+以訓練部分各營養素中位數作不使用影像的基準。
+直接與分解兩條路徑各有 Ridge 版本，
+並可在相同固定特徵上比較神經網路預測頭；
+原版食材鏈則是 Logistic 分類加 Ridge 重量估計的另一條路徑。
+Ridge 的正則化係數及神經網路設定只在訓練部分選擇，
+標準化器亦只對各次擬合的訓練部分估計。
+核心三路比較使用相同餐點 ID、固定群組驗證折、
+四項最終營養目標與共同的 MAE、RMSE；
+神經網路延伸實驗的重複驗證與損失比較另行標示，
+不把不同彙整方式的數字當成同一張比較表。
+
+這是完整預測方法的比較：分解路徑額外使用整餐重量，
+食材鏈額外使用食材存在與重量標註。
+即使輸入影像和最終評估指標一致，
+成績差異也不能單獨歸因於架構，
+更不能視為相同中間標註成本下的因果效果。
+官方測試資料不得用來選模型；
+日期群組只是餐盤相依性的代理而非真實系列 ID。
+具體切分、選參與評估程序於第~\ref{sec:experiments}~節說明。
 
 \section{實驗設計}
 \label{sec:experiments}
