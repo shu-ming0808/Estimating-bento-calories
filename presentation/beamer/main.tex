@@ -80,6 +80,25 @@
   {\footnotesize\color{DeckGray}四個主要模型有保留測試結果；食材鏈及後續對照只有訓練資料折外結果。}
 \end{frame}
 
+\begin{frame}{傳統方法 vs End-to-end NN}
+  \small
+  \begin{tabularx}{\textwidth}{p{2.0cm}YY}
+    \toprule
+    & 分步式食材推論 & 端到端營養預測 \\
+    \midrule
+    流程 & 辨識食材 $\to$ 估重量 $\to$ 查營養表加總 & 餐點影像 $\to$ 神經網路 $\to$ 整餐營養 \\
+    監督資訊 & 食材種類、各食材重量及營養係數 & 整餐熱量與三大營養素 \\
+    優勢 & 可檢查每一步的預測與誤差 & 直接對最終營養目標學習 \\
+    主要風險 & 食材辨識與重量誤差會傳遞至總量 & 難由最終誤差直接定位出錯步驟 \\
+    \bottomrule
+  \end{tabularx}
+  \vspace{.38cm}
+  \begin{block}{本研究如何對應？}
+    食材比例鏈代表分步式路徑；直接 NN 代表端到端\textbf{預測}；重量 $\times$ 密度分解提供中間量，介於兩者之間。
+  \end{block}
+  {\footnotesize\color{DeckGray}本研究固定預訓練 ResNet-18，只訓練下游預測頭；「端到端預測」不等於整個影像網路端到端訓練。}
+\end{frame}
+
 \begin{frame}{研究流程與三條預測路徑}
   \centering
   \begin{tikzpicture}[>=Latex,thick,box/.style={draw=DeckBlue,rounded corners=2pt,fill=white,minimum height=.8cm,align=center,inner sep=5pt},node distance=.8cm]
