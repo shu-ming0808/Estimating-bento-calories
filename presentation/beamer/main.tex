@@ -28,7 +28,7 @@
     \item Do changes to the prediction head and loss improve out-of-fold performance?
   \end{enumerate}
   \vfill
-  \footnotesize Four primary models have held-out test results; ingredient-chain and later design studies use training data only.
+  \footnotesize Four primary models were evaluated first on held-out test data. Later ingredient-chain experiments also use the previously viewed test split and are exploratory.
 \end{frame}
 
 \begin{frame}{Traditional Pipeline vs. End-to-End NN}
@@ -149,7 +149,7 @@
   \begin{enumerate}
     \item \textbf{Training:} five outer group folds; four inner folds for parameter selection.
     \item \textbf{First held-out test:} freeze four primary models before evaluating 506 meals.
-    \item \textbf{Later exploration:} loss, regularization, and ingredient-chain studies use training data only.
+    \item \textbf{Later exploration:} loss and regularization use training data; ingredient augmentation also reports a descriptive result on the previously viewed test split.
   \end{enumerate}
   \vspace{.3cm}
   \begin{block}{Reading the results}
@@ -171,7 +171,7 @@
   \begin{itemize}
     \item Every model uses the same frozen 512-dimensional image features.
     \item Negative predictions are clipped to zero before final calculations.
-    \item The ingredient chain has no held-out test result.
+    \item Ingredient-chain test numbers were obtained later and are exploratory.
   \end{itemize}
 \end{frame}
 
@@ -188,7 +188,7 @@
   \end{itemize}
 \end{frame}
 
-\begin{frame}{Calorie RMSE: Initial vs. Current Versions}
+\begin{frame}{Calorie RMSE Before Image Augmentation}
   \centering
   \includegraphics[width=\textwidth,height=.62\textheight,keepaspectratio]{rmse_comparison.png}
   \par\scriptsize Direct NN is nearly unchanged; mass--density NN: 146.60 $\to$ 140.95; ingredient chain: 261.01 $\to$ 141.93 kcal.
@@ -209,9 +209,29 @@
   \begin{itemize}
     \item Five outer and four inner group folds; 27 combinations of classifier $C$ and two Ridge $\alpha$ values.
     \item RMSE fell only 0.19 kcal (0.13\%); MAE rose slightly. One outer fold worsened by 3.87 kcal RMSE.
-    \item No clear gain and no held-out test result for this path.
+    \item No clear gain; that tuning run did not evaluate the test split.
   \end{itemize}
   \footnotesize This search was performed after the first test results of the other models were seen.
+\end{frame}
+
+\begin{frame}{Rotation, Reflection, and Test-Time Averaging}
+  \centering\small
+  \begin{tabular}{lrr}
+    \toprule
+    Ingredient proportion chain & OOF RMSE & Test RMSE \\
+    \midrule
+    Original training; one view & 141.93 & 119.29 \\
+    Original training; three-view average & 135.90 & 116.30 \\
+    Augmented training; one view & 140.88 & 121.17 \\
+    Augmented training; three-view average & \textbf{134.13} & \textbf{109.75} \\
+    \bottomrule
+  \end{tabular}
+  \vspace{.25cm}
+  \begin{itemize}
+    \item Three views: original, 90$^\circ$ rotation, and horizontal reflection.
+    \item Training augmentation alone gave a small OOF gain and a worse test value. Averaging views accounted for most of the improvement.
+  \end{itemize}
+  \footnotesize kcal; 2,753 grouped OOF meals and 506 previously viewed test meals. The test comparison is exploratory, not a new independent confirmation.
 \end{frame}
 
 \begin{frame}{Error Sources: A Diagnostic Checklist}
@@ -296,22 +316,23 @@
   \footnotesize Exploratory training-data study after the first held-out test was viewed.
 \end{frame}
 
-\begin{frame}{Other Local Checks}
+\begin{frame}{Tuning Record: Fixed Candidates vs. Selection}
   \centering\small
   \begin{tabular}{lrr}
     \toprule
-    Training out-of-fold calorie MAE (kcal) & Baseline & Alternative \\
+    Training OOF calorie MAE (kcal) & Direct NN & Mass--density NN \\
     \midrule
-    Direct NN: weaker weight decay & 92.38 & 91.54 \\
-    Initial ingredient chain: add predicted presence & 171.10 & 200.20 \\
+    Fixed baseline & 92.38 & 97.08 \\
+    Fixed weaker L2 ($0.003$) & 91.54 & 96.63 \\
+    Five-candidate inner selection & 92.63 & 97.57 \\
     \bottomrule
   \end{tabular}
   \vspace{.4cm}
   \begin{itemize}
-    \item Full inner regularization selection gave 92.63 kcal: no stable gain over the fixed baseline.
-    \item For the initial chain, predicted mass MAE rose from 130.60 to 154.39 g when presence probabilities were added.
-    \item These checks do not establish that ingredient information is intrinsically useless.
+    \item Values average three initialization seeds. The best fixed candidate was observed after outer validation; it is not a preselected final model.
+    \item The inner selection procedure did not improve on the fixed baseline. A separate final-nutrient-loss study did improve the mass--density NN internally.
   \end{itemize}
+  \footnotesize Later training-data studies after the first held-out test was viewed.
 \end{frame}
 
 \begin{frame}{Held-Out Errors: High-Calorie Meals}
@@ -344,7 +365,7 @@
     \item Mass--density NN calorie RMSE fell from 146.60 to 140.95 kcal after head tuning; direct NN was nearly unchanged.
     \item On the first held-out test, mass--density NN had the lowest calorie MAE (81.18) and RMSE (114.64), but one test does not establish general superiority.
     \item The matched NN study did not give sufficient evidence that decomposition beats direct prediction.
-    \item Redesigning the ingredient chain cut training out-of-fold RMSE from 261.01 to 141.93; later nested tuning reached 141.74, an immaterial extra gain. No ingredient-chain held-out test exists.
+    \item Redesigning the ingredient chain cut training OOF RMSE from 261.01 to 141.93; nested tuning gave little extra gain. Rotation/reflection with three-view averaging reached 134.13 OOF and 109.75 kcal on the previously viewed test split.
     \item High-calorie underprediction and portion estimation remain important error sources.
   \end{enumerate}
   \footnotesize Scope: frozen ResNet-18 features and Nutrition5k imaging conditions. Later design comparisons are exploratory training-data evidence.
@@ -358,7 +379,7 @@
     \item Nadeau and Bengio (1999), \emph{Inference for the Generalization Error}, NeurIPS 12.
   \end{itemize}
   \vfill
-  Results and plots reflect existing project evaluations; this deck did not retrain models.
+  Later ingredient-chain augmentation and test-time averaging are exploratory evaluations.
 \end{frame}
 
 \end{document}

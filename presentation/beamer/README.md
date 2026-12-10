@@ -6,4 +6,4 @@ The two handwritten note images were supplied by the authors. Their captions and
 
 The “Traditional Pipeline vs Direct NN” slide compares a multi-stage ingredient inference pipeline with direct nutrient prediction. “Direct” describes the prediction path; the ResNet-18 image backbone was frozen, so the complete image network was not trained end to end.
 
-The three-method RMSE chart uses date-grouped five-fold out-of-fold predictions on the same training set. The ingredient-chain value is from its fixed-parameter chain. The later nested tuning did not show a clear gain and is reported separately. No held-out test score is claimed for the ingredient chain.
+The three-method RMSE chart uses date-grouped five-fold out-of-fold predictions on the same training set. The ingredient-chain value is from its fixed-parameter chain. The later nested tuning did not show a clear gain and is reported separately. A subsequent rotation/reflection study reports a four-condition ablation and descriptive results on the previously viewed official test split; those test results are exploratory, not a new independent confirmation.

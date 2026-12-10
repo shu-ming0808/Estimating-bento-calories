@@ -1,0 +1,35 @@
+{
+  "scope": "Exploratory grouped OOF and previously-viewed test comparison",
+  "augmentation": [
+    "90 degree counterclockwise rotation",
+    "horizontal reflection"
+  ],
+  "training_views_per_dish": 3,
+  "validation_and_test_fitting": false,
+  "test_is_independent_confirmation": false,
+  "fixed_parameters": {
+    "classifier_C": 1,
+    "mass_alpha": 1000,
+    "share_alpha": 1000
+  },
+  "n_train_dishes": 2753,
+  "n_test_dishes": 506,
+  "source_hashes": {
+    "manifest": "a9fe8dff449350976279685f5d150e9c593dd50d7adc0d312e1cc706e0ba09fe",
+    "original_train_features": "2ab0058605eb2fa3a250320ea792768506d334d3b6bbb1ecd4a9d91c606c2e55",
+    "original_test_features": "81ad79480ebde2ffa2e4b246ecface877dedc75e8967153d1f6a3fc6be3c0dd8"
+  },
+  "baseline_oof_model_hashes": {
+    "ingredient_presence_fold_0": "4c901ffd876329e1b2c7ee607144298e4ff2041980a2aecd78b8a4c9bd62929a",
+    "ingredient_presence_fold_1": "99919a5ce9fb33cc9e9d531ef224f33ebac41264362793621ff4e9153f09c733",
+    "ingredient_presence_fold_2": "a4511dc71128509baa735b83f589a8809d6ca5ac3bf068d452a646fd0fb11a9e",
+    "ingredient_presence_fold_3": "3080cf674e11a42906e5e595d1b1c71c5928d471678579a5239416001f30a583",
+    "ingredient_presence_fold_4": "3f172fa281dbe2a288ef3658e8c719c4cfa0e7f5b9f234d2103420d693877cde",
+    "ingredient_proportion_fold_0": "3bd5baafb6842fbb6ed26b4330061ae1a7b8379a873bf515583b2c6b0372f586",
+    "ingredient_proportion_fold_1": "fce3586e3b9d832a9e66c2df8498e543b1a81c1bda6ec8abf913e910d625d16f",
+    "ingredient_proportion_fold_2": "3a35304a0f07eb570954f984a062a01d3ed126fc80cfbb12eb0b49aa18d921b4",
+    "ingredient_proportion_fold_3": "c1631c0f4af436dd1ef149e555c57baf96151f41e0331a20060b34773ff0a92b",
+    "ingredient_proportion_fold_4": "fc72e2b3e46137b33a31bfa97a116cf74e9b444af2d0edffbdce25ad902426cc"
+  },
+  "runtime_seconds": 193.1729908999987
+}

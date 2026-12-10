@@ -137,3 +137,9 @@ flowchart TD
 - [Nadeau與Bengio：Inference for the Generalization Error，1999，第3節及表1](https://proceedings.neurips.cc/paper_files/paper/1999/file/7d12b66d3df6af8d429c1a357d8b9e1a-Paper.pdf)
 
 本專案的候選數值與決策為研究設計，不是上述來源保證的最佳參數。每輪設定、數字與停止規則以原始實驗產物為依據。
+
+## 10. 後續食材比例鏈影像增強與推論平均（2026-12-10）
+
+在既有固定參數比例鏈上，保留 Logistic `C=1` 與兩個 Ridge `alpha=1000`，比較是否加入 90° 旋轉、水平鏡射訓練視角，以及推論時是否平均三視角整餐營養預測。各變換圖與原餐點共用日期代理群組，只有訓練折擴充；驗證及測試圖像不進入擬合。四組設定完整列在 [實驗結果](../result/ingredient_augmentation/README.md)。
+
+熱量折外 RMSE：原固定版 141.93、原版加推論平均 135.90、只增強訓練 140.88、增強訓練加推論平均 134.13 kcal。合用版本在已檢視的官方 test 為 109.75 kcal，但只增強訓練的 test RMSE 比未增強更高。此對照顯示主要可見收益來自推論平均，不宜把合用結果全部歸因於資料增強。test 已在先前研究階段被查看，本輪結果只作探索性描述，不當作新的獨立確認或原先預先指定的四模型測試結果。

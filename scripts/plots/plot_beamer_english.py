@@ -76,7 +76,7 @@ current = (132.79, 140.95, 141.93)
 x = np.arange(3)
 w = .32
 bars1 = ax.bar(x-w/2, early, width=w, color="#777777", label="Initial version")
-bars2 = ax.bar(x+w/2, current, width=w, color="#273c9a", label="Current version")
+bars2 = ax.bar(x+w/2, current, width=w, color="#273c9a", label="Before augmentation")
 for bars in (bars1, bars2):
     ax.bar_label(bars, fmt="%.2f", padding=2, fontsize=8)
 ax.set_xticks(x, names)
