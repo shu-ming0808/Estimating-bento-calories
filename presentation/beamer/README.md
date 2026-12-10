@@ -1,7 +1,9 @@
-# Beamer 簡報
+# Beamer presentation
 
-將 `main.tex` 和 `figures/` 一起上傳 Overleaf，編譯器選 XeLaTeX。簡報中的兩張手寫筆記為使用者提供的示意圖；ResNet 捷徑圖說明固定骨幹的原有結構，誤差層次圖只作診斷概念，不是本研究已量測的人類誤差。
+Upload `main.tex` and the entire `picture/` directory to Overleaf. Select **pdfLaTeX** as the compiler. The slides use the standard Madrid theme at Beamer's default 4:3 aspect ratio.
 
-「傳統方法 vs End-to-end NN」頁對照分步式食材推論與直接營養預測；本研究固定 ResNet-18，只訓練下游預測頭，因此端到端指預測路徑，不指整個影像網路端到端訓練。
+The two handwritten note images were supplied by the authors. Their captions and surrounding explanation are in English, while the writing inside the original images is unchanged. The ResNet sketch illustrates the existing frozen backbone. The error hierarchy is a diagnostic concept, not a measurement of human error in this study.
 
-三路徑柱狀圖使用同一批訓練資料的日期群組五折折外結果。食材鏈目前版本是固定參數的比例鏈；後續五外四內調參沒有呈現明確改善，另於下一頁以表格報告。食材鏈沒有保留測試成績。
+The “Traditional Pipeline vs Direct NN” slide compares a multi-stage ingredient inference pipeline with direct nutrient prediction. “Direct” describes the prediction path; the ResNet-18 image backbone was frozen, so the complete image network was not trained end to end.
+
+The three-method RMSE chart uses date-grouped five-fold out-of-fold predictions on the same training set. The ingredient-chain value is from its fixed-parameter chain. The later nested tuning did not show a clear gain and is reported separately. No held-out test score is claimed for the ingredient chain.
