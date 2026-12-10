@@ -1,10 +1,10 @@
-% Upload main.tex and picture/ to Overleaf. Compiler: pdfLaTeX.
+% Upload main.tex and figures/ to Overleaf. Compiler: pdfLaTeX.
 \documentclass{beamer}
 \usetheme{Madrid}
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{amsmath}
-\graphicspath{{picture/}}
+\graphicspath{{figures/}}
 \setbeamertemplate{navigation symbols}{}
 
 \title[Meal Nutrition Estimation]{Meal Image-Based Nutrient Estimation and Error Analysis}
@@ -80,8 +80,8 @@
       \item Five approximate group folds reduce overlap among similar meals.
     \end{itemize}
     \column{.50\textwidth}
-    \includegraphics[width=.48\linewidth]{meal_simple.png}\hfill
-    \includegraphics[width=.48\linewidth]{meal_mixed.png}
+    \includegraphics[width=.48\linewidth]{data_eggs.png}\hfill
+    \includegraphics[width=.48\linewidth]{data_mixed.png}
     \par\centering\scriptsize Simple and mixed meals
   \end{columns}
   \vfill
@@ -90,7 +90,7 @@
 
 \begin{frame}{Training-Set Exploration: Portion and Calories}
   \centering
-  \includegraphics[width=\textwidth,height=.65\textheight,keepaspectratio]{eda_en.png}
+  \includegraphics[width=\textwidth,height=.65\textheight,keepaspectratio]{data_eda.png}
   \par\small Median calories: 208.12 kcal; upper quartile: 376.53 kcal.
   \par\footnotesize Similar meal masses can still have very different calorie totals.
 \end{frame}
@@ -121,7 +121,7 @@
 
 \begin{frame}{ResNet Skip Connection: Lecture Note}
   \centering
-  \includegraphics[width=\textwidth,height=.67\textheight,keepaspectratio]{resnet_note.jpg}
+  \includegraphics[width=\textwidth,height=.67\textheight,keepaspectratio]{resnet_skip_notes.jpg}
   \par\footnotesize Top: ordinary layer stack. Bottom: residual shortcut in red. The shortcut is part of ResNet; we did not add or fine-tune it.
 \end{frame}
 
@@ -190,7 +190,7 @@
 
 \begin{frame}{Calorie RMSE: Initial vs. Current Versions}
   \centering
-  \includegraphics[width=\textwidth,height=.62\textheight,keepaspectratio]{rmse_en.png}
+  \includegraphics[width=\textwidth,height=.62\textheight,keepaspectratio]{rmse_comparison.png}
   \par\scriptsize Direct NN is nearly unchanged; mass--density NN: 146.60 $\to$ 140.95; ingredient chain: 261.01 $\to$ 141.93 kcal.
   \par\scriptsize The first two changes are parameter searches. The ingredient-chain change also redesigned mass allocation. All numbers are training out-of-fold estimates.
 \end{frame}
@@ -216,7 +216,7 @@
 
 \begin{frame}{Error Sources: A Diagnostic Checklist}
   \centering
-  \includegraphics[width=\textwidth,height=.64\textheight,keepaspectratio]{error_note.jpg}
+  \includegraphics[width=\textwidth,height=.64\textheight,keepaspectratio]{error_diagnosis_notes.jpg}
   \par\footnotesize The handwritten note suggests where to inspect gaps between training and evaluation stages. The gaps are not causal estimates of bias, variance, or data mismatch. Human-level error was not measured here.
 \end{frame}
 
@@ -278,7 +278,7 @@
 
 \begin{frame}{Paired Differences and Uncertainty}
   \centering
-  \includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{paired_en.png}
+  \includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{paired_architecture_inference.png}
   \par\scriptsize Points are paired mean differences; bars are individual approximate 95\% intervals. Displayed $p$ values use Holm adjustment.
 \end{frame}
 
@@ -316,7 +316,7 @@
 
 \begin{frame}{Held-Out Errors: High-Calorie Meals}
   \centering
-  \includegraphics[width=\textwidth,height=.66\textheight,keepaspectratio]{residuals_en.png}
+  \includegraphics[width=\textwidth,height=.66\textheight,keepaspectratio]{test_nn_residuals.png}
   \par\scriptsize For meals above 376.53 kcal ($n=121$), calorie MAE was 155.54 kcal (direct NN) versus 134.99 kcal (mass--density NN).
 \end{frame}
 

@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "presentation/beamer/picture"
+OUT = ROOT / "presentation/beamer/figures"
 OUT.mkdir(parents=True, exist_ok=True)
 plt.rcParams.update({"font.family": "DejaVu Sans", "axes.spines.top": False,
                      "axes.spines.right": False, "axes.axisbelow": True})
@@ -29,7 +29,7 @@ axes[1].set(xlabel="Meal mass (g)", ylabel="Meal calories (kcal)", title="(b) Ma
 for ax in axes:
     ax.grid(axis="y", color="#e5e5e5", lw=.6)
 fig.tight_layout()
-save(fig, "eda_en.png")
+save(fig, "data_eda.png")
 
 pred = pd.read_csv(ROOT / "result/final_test/predictions.csv")
 pred = pred.loc[pred.split.eq("test")]
@@ -45,7 +45,7 @@ for ax, (key, title) in zip(axes, (("nn_direct", "Direct NN"), ("nn_density_mass
     ax.grid(axis="y", color="#e5e5e5", lw=.6)
 axes[0].set_ylabel("Prediction - truth (kcal)")
 fig.tight_layout()
-save(fig, "residuals_en.png")
+save(fig, "test_nn_residuals.png")
 
 inference = pd.read_csv(ROOT / "result/architecture_comparison/inference.csv")
 labels = (("architecture_original", "Mass x density - direct\n(original loss)"),
@@ -67,7 +67,7 @@ ax.set_xlabel("Paired difference in standardized MAE (negative favors first meth
 ax.set_xlim(-.032, .064)
 ax.grid(axis="x", color="#e8e8e8", lw=.6)
 fig.tight_layout()
-save(fig, "paired_en.png")
+save(fig, "paired_architecture_inference.png")
 
 fig, ax = plt.subplots(figsize=(8.8, 3.7))
 names = ("Direct NN", "Mass x density NN", "Ingredient chain")
@@ -85,5 +85,5 @@ ax.set_ylim(0, 295)
 ax.grid(axis="y", color="#e8e8e8", lw=.6)
 ax.legend(frameon=False, loc="upper left")
 fig.tight_layout()
-save(fig, "rmse_en.png")
+save(fig, "rmse_comparison.png")
 print(OUT)

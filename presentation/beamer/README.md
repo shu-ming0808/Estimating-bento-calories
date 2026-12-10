@@ -1,6 +1,6 @@
 # Beamer presentation
 
-Upload `main.tex` and the entire `picture/` directory to Overleaf. Select **pdfLaTeX** as the compiler. The slides use the standard Madrid theme at Beamer's default 4:3 aspect ratio.
+Upload `main.tex` and the entire `figures/` directory to Overleaf. Select **pdfLaTeX** as the compiler. The slides use the standard Madrid theme at Beamer's default 4:3 aspect ratio. The deck uses the existing figure names, plus `rmse_comparison.png` for the three-method bar chart.
 
 The two handwritten note images were supplied by the authors. Their captions and surrounding explanation are in English, while the writing inside the original images is unchanged. The ResNet sketch illustrates the existing frozen backbone. The error hierarchy is a diagnostic concept, not a measurement of human error in this study.
 
