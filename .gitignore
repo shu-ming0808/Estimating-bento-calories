@@ -9,6 +9,9 @@ __pycache__/
 .env.*
 !.env.example
 
+# CSV files stay local for analysis and Beamer; never commit them.
+*.[cC][sS][vV]
+
 # Dataset copies, derived arrays and downloadable model weights stay local.
 /data/raw/*
 !/data/raw/.gitkeep

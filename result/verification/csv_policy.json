@@ -1,0 +1,17 @@
+{
+  "tracked_csv_count_after_cleanup": 0,
+  "untracked_csv_files_preserved_and_hashed": 124,
+  "local_backup_manifest": ".local/csv_backups/pr5_20261212/manifest.json",
+  "local_paths_preserved": true,
+  "pr5_csv_count": 21,
+  "guard_checks": {
+    "untracked_csv_allowed": true,
+    "staged_mixed_case_csv_rejected": true,
+    "removing_only_index_entry_keeps_local_file": true,
+    "ignore_patterns_match_case_variants": true
+  },
+  "local_hook": ".githooks/pre-commit",
+  "github_workflow": ".github/workflows/csv-policy.yml",
+  "git_history_rewritten": false,
+  "scope": "CSV removed from current Git tree, not historical commits. New clones need local CSV copies or regeneration, including frozen cohort."
+}

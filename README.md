@@ -2,6 +2,8 @@
 
 GitHub 儲存庫：[Estimating-bento-calories](https://github.com/shu-ming0808/Estimating-bento-calories)。
 
+**CSV 政策更新：**食材鏈 RMSE 調參 PR #5 已整合。所有 CSV 改留本機供 Beamer 分析，從 Git 取消追蹤，並以忽略規則、提交前檢查及 GitHub 工作流程防止重新加入。檔案原位置不變；新 clone 需另備資料與固定 cohort，見 [本機 CSV 位置與備份](docs/local_csv_policy.md)。下方舊紀錄中的「納入版本控制」描述當時狀態。
+
 **最新：直接與分解NN的公平損失對照完成。**直接方法補足相同λ候選、25個外層折、三種子及400次內層擬合／180次重訓；分解方法重用已核對的同預算結果。兩者新增整餐MAE後，25折等權平均的整體分數為直接0.4655、分解0.4662；分解減直接差約+0.0007、近似95%CI=[−0.0068,+0.0083]，沒有足夠證據支持分解較好，亦未證明等效。142項測試通過；[完整比較](result/architecture_comparison/README.md)與[Overleaf小節](docs/paper/sections/architecture_comparison.tex)已備妥，未重評test。
 
 **先前：新增整餐營養損失及探索性統計分析完成。**固定原分解NN，內層比較λ=0／0.1／0.3／1，完成400次內層擬合、180次三種子重訓與五次五折驗證。25折等權平均的四項營養標準化MAE由0.4869降至0.4662；近似修正差值95%CI為[−0.0316, −0.0097]。未重評test，不宣稱獨立確認；該輪133項測試通過。見 [完整結果、統計假設與圖](result/loss_alignment/README.md) 及 [調參紀錄](docs/tuning_journal.md)。

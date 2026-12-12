@@ -1,0 +1,116 @@
+{
+  "pr": 5,
+  "reviewed_head": "74c9b1fc1879af8ebfa2de0b4ebc96fc7f7aa3ca",
+  "scope": "Saved predictions/labels/folds, reported metrics, chosen minima, calibration algebra and syntax. No model refits.",
+  "prediction_files_verified": 8,
+  "prediction_outputs_verified": [
+    {
+      "path": "result/ingredient_chain_rmse_exploration/calibration/calibrated_validation_predictions.csv",
+      "output": "raw",
+      "rows": 2753,
+      "calorie_mae": 105.82873875820196,
+      "calorie_rmse": 141.86290680735337
+    },
+    {
+      "path": "result/ingredient_chain_rmse_exploration/calibration/calibrated_validation_predictions.csv",
+      "output": "calibrated",
+      "rows": 2753,
+      "calorie_mae": 100.58845400058482,
+      "calorie_rmse": 139.86371073859112
+    },
+    {
+      "path": "result/ingredient_chain_rmse_exploration/mass_alpha_refinement/calibrated_validation_predictions.csv",
+      "output": "raw",
+      "rows": 2753,
+      "calorie_mae": 105.96053729618598,
+      "calorie_rmse": 141.73663998692817
+    },
+    {
+      "path": "result/ingredient_chain_rmse_exploration/mass_alpha_refinement/calibrated_validation_predictions.csv",
+      "output": "calibrated",
+      "rows": 2753,
+      "calorie_mae": 100.33773839853616,
+      "calorie_rmse": 139.93780874194394
+    },
+    {
+      "path": "result/ingredient_chain_rmse_exploration/mass_alpha_refinement/validation_predictions.csv",
+      "output": "pred",
+      "rows": 2753,
+      "calorie_mae": 105.96053729618598,
+      "calorie_rmse": 141.73663998692817
+    },
+    {
+      "path": "result/ingredient_chain_rmse_exploration/probability_gate/validation_predictions.csv",
+      "output": "raw",
+      "rows": 2753,
+      "calorie_mae": 105.64815450707229,
+      "calorie_rmse": 142.09659519552403
+    },
+    {
+      "path": "result/ingredient_chain_rmse_exploration/probability_gate/validation_predictions.csv",
+      "output": "calibrated",
+      "rows": 2753,
+      "calorie_mae": 100.53596988324372,
+      "calorie_rmse": 140.08597229309865
+    },
+    {
+      "path": "result/ingredient_chain_rmse_exploration/rmse_grid/validation_predictions.csv",
+      "output": "pred",
+      "rows": 2753,
+      "calorie_mae": 105.82873875820196,
+      "calorie_rmse": 141.86290680735337
+    },
+    {
+      "path": "result/ingredient_chain_rmse_exploration/share_alpha_refinement/calibrated_validation_predictions.csv",
+      "output": "raw",
+      "rows": 2753,
+      "calorie_mae": 105.35651930937159,
+      "calorie_rmse": 140.99888601295137
+    },
+    {
+      "path": "result/ingredient_chain_rmse_exploration/share_alpha_refinement/calibrated_validation_predictions.csv",
+      "output": "calibrated",
+      "rows": 2753,
+      "calorie_mae": 99.81593312196513,
+      "calorie_rmse": 139.13434111706383
+    },
+    {
+      "path": "result/ingredient_chain_rmse_exploration/share_alpha_refinement/validation_predictions.csv",
+      "output": "pred",
+      "rows": 2753,
+      "calorie_mae": 105.35651930937159,
+      "calorie_rmse": 140.99888601295137
+    },
+    {
+      "path": "result/ingredient_chain_rmse_exploration/topk/validation_predictions.csv",
+      "output": "raw",
+      "rows": 2753,
+      "calorie_mae": 104.14764747792228,
+      "calorie_rmse": 141.87494749437704
+    },
+    {
+      "path": "result/ingredient_chain_rmse_exploration/topk/validation_predictions.csv",
+      "output": "calibrated",
+      "rows": 2753,
+      "calorie_mae": 100.33644957436616,
+      "calorie_rmse": 140.47838435068414
+    }
+  ],
+  "new_scripts_syntax_checked": [
+    "scripts/run_ingredient_calibration.py",
+    "scripts/run_ingredient_gate_tuning.py",
+    "scripts/run_ingredient_rmse_tuning.py",
+    "scripts/run_ingredient_topk_tuning.py",
+    "scripts/run_mass_alpha_calibration.py",
+    "scripts/run_mass_alpha_refinement.py",
+    "scripts/run_share_alpha_calibration.py",
+    "scripts/run_share_alpha_refinement.py"
+  ],
+  "official_test_features_loaded": false,
+  "inner_search_minima_and_recorded_choices_consistent": true,
+  "inference_calibration_equations_recomputed": true,
+  "full_training_reproduction_performed": false,
+  "related_model_tests_passed": 35,
+  "journal_conflict_resolution": "Preserved existing rotation/reflection section 10 and appended RMSE exploration as section 11.",
+  "csv_storage": "Original local paths only; untracked after verified local backup."
+}
