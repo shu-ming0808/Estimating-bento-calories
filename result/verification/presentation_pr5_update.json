@@ -1,0 +1,155 @@
+{
+  "scope": "Document update only; recomputed saved OOF metrics, not model training or new test evaluation.",
+  "local_csv_preserved_hash_identical": 124,
+  "unchanged_existing_beamer_frames": 23,
+  "existing_frames_updated": 3,
+  "new_frames": 1,
+  "new_table_metrics_verified": [
+    {
+      "path": "result/ingredient_chain_rmse_exploration/calibration/calibrated_validation_predictions.csv",
+      "raw": {
+        "mae": 105.82873875820196,
+        "rmse": 141.86290680735337
+      },
+      "calibrated": {
+        "mae": 100.58845400058482,
+        "rmse": 139.86371073859112
+      }
+    },
+    {
+      "path": "result/ingredient_chain_rmse_exploration/probability_gate/validation_predictions.csv",
+      "raw": {
+        "mae": 105.64815450707229,
+        "rmse": 142.09659519552403
+      },
+      "calibrated": {
+        "mae": 100.53596988324374,
+        "rmse": 140.08597229309865
+      }
+    },
+    {
+      "path": "result/ingredient_chain_rmse_exploration/topk/validation_predictions.csv",
+      "raw": {
+        "mae": 104.14764747792226,
+        "rmse": 141.87494749437704
+      },
+      "calibrated": {
+        "mae": 100.33644957436616,
+        "rmse": 140.47838435068414
+      }
+    },
+    {
+      "path": "result/ingredient_chain_rmse_exploration/mass_alpha_refinement/calibrated_validation_predictions.csv",
+      "raw": {
+        "mae": 105.96053729618598,
+        "rmse": 141.73663998692817
+      },
+      "calibrated": {
+        "mae": 100.33773839853613,
+        "rmse": 139.93780874194394
+      }
+    },
+    {
+      "path": "result/ingredient_chain_rmse_exploration/share_alpha_refinement/calibrated_validation_predictions.csv",
+      "raw": {
+        "mae": 105.35651930937159,
+        "rmse": 140.9988860129514
+      },
+      "calibrated": {
+        "mae": 99.81593312196513,
+        "rmse": 139.13434111706383
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "kind": "beamer",
+      "pdf": "output/pdf/meal_nutrition_beamer.pdf",
+      "pages": 27,
+      "sha256": "b88f9654347fb9f6e8b2ba588e3caa3c3e10796d3b410cf2bcef74a80bd2571a",
+      "rendered_pages": 27,
+      "table_values_present": true,
+      "undefined_reference_markers": false
+    },
+    {
+      "kind": "paper",
+      "pdf": "output/pdf/meal_nutrition_paper.pdf",
+      "pages": 17,
+      "sha256": "4a9731b4ceebe0640976e7cbccb15c31d47e55805e0d8394ab2b39dd503e9205",
+      "rendered_pages": 17,
+      "table_values_present": true,
+      "undefined_reference_markers": false
+    }
+  ],
+  "visual_review": {
+    "status": "passed",
+    "beamer_pages_inspected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "paper_pages_inspected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "note": "Inspected every rendered page. Preserved existing Madrid 4:3 slides and Chinese article layout; reduced metric-slide text size to avoid footer overlap."
+  },
+  "compilation_warnings": {
+    "beamer": [],
+    "paper": []
+  },
+  "scope_notes": [
+    "Original ingredient search selects four-nutrient standardized MAE; the new follow-up selects calorie RMSE.",
+    "Raw and calibrated calorie metrics are reported separately; calibration is trained on inner OOF predictions within each outer training fold.",
+    "Sequential exploratory tuning is not independent test confirmation and is not combined with the augmentation study."
+  ],
+  "sources": [
+    {
+      "path": "presentation/beamer/main.tex",
+      "sha256": "950afe8083da6fbde12a9d14a812bfe6f1a4086ae60403d548a0a21a8c7c14e7"
+    },
+    {
+      "path": "latex/paper.tex",
+      "sha256": "cea691d3174e740696b5ee40f05e67485cd2662422d60c15788f269e55b4ba4a"
+    }
+  ]
+}
