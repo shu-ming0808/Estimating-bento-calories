@@ -310,31 +310,15 @@ Nutrition5k 資料集
 
 \begin{figure}[htbp]
     \centering
-    \begin{minipage}{0.46\linewidth}
-        \centering
-        \includegraphics[width=0.80\linewidth]{figures/data_olives.png}
-        \par\small (a) 橄欖
-    \end{minipage}
-    \hfill
-    \begin{minipage}{0.46\linewidth}
-        \centering
-        \includegraphics[width=0.80\linewidth]{figures/data_eggs.png}
-        \par\small (b) 炒蛋
-    \end{minipage}
-
-    \vspace{0.6em}
-
-    \begin{minipage}{0.46\linewidth}
-        \centering
-        \includegraphics[width=0.80\linewidth]{figures/data_mixed.png}
-        \par\small (c) 多食材餐點
-    \end{minipage}
-    \hfill
-    \begin{minipage}{0.46\linewidth}
-        \centering
-        \includegraphics[width=0.80\linewidth]{figures/data_label_anomaly.png}
-        \par\small (d) 疑似標籤異常
-    \end{minipage}
+    % 四圖等寬；固定兩欄間距，避免 \hfill 將圖片推向頁面兩端。
+    \begin{tabular}{@{}c@{\hspace{8mm}}c@{}}
+        \includegraphics[width=0.24\linewidth]{figures/data_olives.png} &
+        \includegraphics[width=0.24\linewidth]{figures/data_eggs.png} \\
+        {\small (a) 橄欖} & {\small (b) 炒蛋} \\[0.8em]
+        \includegraphics[width=0.24\linewidth]{figures/data_mixed.png} &
+        \includegraphics[width=0.24\linewidth]{figures/data_label_anomaly.png} \\
+        {\small (c) 多食材餐點} & {\small (d) 疑似標籤異常}
+    \end{tabular}
     \caption{Nutrition5k 訓練影像示例。
     (d) 的白飯重量標註為 2,991 g，
     與影像所見份量明顯不相稱。}
@@ -771,6 +755,17 @@ $\lambda=0$ 即原程序。
 分別比較各方法的原損失與內層選 $\lambda$ 程序，
 再比較兩種方法的整體表現。
 
+\paragraph{兩種 NN 的旋轉與鏡射對照。}
+沿用 $256\to64$、Dropout $0.2$、weight decay $0.01$、
+learning rate $0.001$ 與 batch size $256$，
+固定加入最終整餐營養損失的權重 $\lambda=1$，
+分別比較原圖訓練，以及原圖、$90^\circ$ 逆時針旋轉與水平鏡射三視角訓練。
+ResNet-18 保持固定，兩組 scaler 均只用各外層訓練原圖餐點擬合。
+兩方法、兩條件、原五折及三個種子共 $60$ 次擬合；
+變換只擴充當折訓練資料，驗證以原圖評分，不使用推論平均或官方 test。
+每組固定訓練 $100$ epochs，另保存相同 $900$ 次更新的精確 checkpoint。
+本輪比較固定設定的增強效果，並未重新進行內層選參或 early stopping。
+
 \paragraph{食材資訊。}
 食材重量鏈比較只使用影像特徵，
 與加入預測食材機率兩種輸入。
@@ -829,6 +824,25 @@ $\lambda=0$」的標準化 MAE。
 不同對照家族分開處理，顯著門檻為 $0.05$。
 以上區間不是同時信賴區間；群組只是相近樣本的代理，
 此修正也不能消除先前開發決策的影響。
+
+旋轉／鏡射的補充檢定在檢視學習曲線後提出，屬事後探索。
+令 $d_\ell$ 為同一方法、同一預算下「增強減原圖」的驗證誤差差，
+每折先平均三個種子，只有 $J=5$ 個配對差，不能將其當成 $15$ 個獨立樣本。
+檢定 $H_0:\mathbb{E}(d_\ell)=0$ 對 $H_1:\mathbb{E}(d_\ell)\ne0$，
+沿用式~\eqref{eq:experiment-corrected-variance} 的近似修正，
+以 $t=\bar d/\sqrt{\widehat V(\bar d)}$ 與自由度 $4$ 計算雙側 $p$ 值。
+兩方法、兩指標（$S$ 與熱量 RMSE）、兩預算（$100$ epochs 與 $900$ 次更新）
+共八項比較，統一作 Holm 校正~\cite{holm1979simple}，以校正後 $p<0.05$ 判斷。
+此為將修正方法延伸至單次分組五折及折內 RMSE 的近似分析，
+不保證名目涵蓋率；另以餐點數比例替代群組數比例檢查敏感度。
+改善率則以各 seed 先彙整五折、再平均種子的誤差計算：
+\begin{equation}
+    \text{改善率（\%）}
+      =100\frac{E_{\mathrm{original}}-E_{\mathrm{augmented}}}
+                   {E_{\mathrm{original}}}.
+    \label{eq:augmentation-improvement}
+\end{equation}
+正值代表誤差下降；彙整改善率與等權折差的檢定是不同摘要，並不混用。
 
 % ==================================================
 % 第五節：結果與討論
@@ -1025,6 +1039,73 @@ $1.04$ kcal，在已檢視 test 上反而增加 $1.88$ kcal。
 不宜把合用版本的改善全歸因於訓練資料擴充。
 test 的 $109.75$ kcal 是後續探索數值，不與首次四模型
 測試結果合併為預先固定的主要模型排名。
+
+\subsection{NN 旋轉與鏡射：改善百分比與假設檢定}
+\label{sec:nn-augmentation}
+
+本節聚焦增強相對各自原圖模型的改善，不檢定分解是否優於直接 NN。
+表~\ref{tab:nn-augmentation-epochs} 為固定第 $100$ epoch 的折外誤差。
+直接與分解 NN 的 $S$ 分別降低約 $2.05\%$、$2.94\%$，
+熱量 RMSE 分別降低約 $0.59\%$、$1.00\%$。
+但四項差異在本輪八項 Holm 校正後均未達 $0.05$ 門檻。
+其中分解 NN 的 $S$ 未校正 $p=0.0370$，校正後為 $0.2592$，
+不能以未校正值宣稱本預算下已有顯著改善。
+
+\begin{table}[htbp]
+    \centering
+    \caption{固定 $100$ epochs：NN 增強的折外改善。$S$ 為四項營養標準化 MAE；熱量 RMSE 單位為 kcal。改善率依式~\eqref{eq:augmentation-improvement}；$p$ 對兩表共八項比較作 Holm 校正。}
+    \label{tab:nn-augmentation-epochs}
+    \small
+    \begin{tabular}{llrrrr}
+        \toprule
+        模型 & 指標 & 原圖 & 增強 & 改善率（\%） & Holm $p$ \\
+        \midrule
+        直接 NN & $S$ & 0.4614 & 0.4520 & 2.05 & 1.0000 \\
+        分解 NN & $S$ & 0.4645 & 0.4509 & 2.94 & 0.2592 \\
+        直接 NN & 熱量 RMSE & 132.93 & 132.14 & 0.59 & 1.0000 \\
+        分解 NN & 熱量 RMSE & 134.76 & 133.41 & 1.00 & 1.0000 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+增強組每 epoch 處理三倍視角，故再比較相同 $900$ 次更新
+（表~\ref{tab:nn-augmentation-updates}）。分解 NN 的 $S$ 改善約 $3.03\%$，
+八項校正後 $p=0.0118$，達本輪近似檢定門檻；
+五折平均絕對差為 $-0.01406$，個別近似 $95\%$ 區間
+為 $[-0.01908,-0.00904]$。餐點數比例的敏感度校正後 $p$ 亦約 $0.0118$。
+直接 NN 的 $S$ 改善約 $1.50\%$ 但未達顯著，
+其熱量 RMSE 則約退步 $0.45\%$。兩方法的熱量 RMSE 差異均未達顯著。
+
+\begin{table}[htbp]
+    \centering
+    \caption{相同 $900$ 次更新：NN 增強的折外改善。負改善率代表退步；$p$ 與表~\ref{tab:nn-augmentation-epochs} 統一作八項 Holm 校正。}
+    \label{tab:nn-augmentation-updates}
+    \small
+    \begin{tabular}{llrrrr}
+        \toprule
+        模型 & 指標 & 原圖 & 增強 & 改善率（\%） & Holm $p$ \\
+        \midrule
+        直接 NN & $S$ & 0.4614 & 0.4545 & 1.50 & 1.0000 \\
+        分解 NN & $S$ & 0.4645 & 0.4505 & 3.03 & 0.0118 \\
+        直接 NN & 熱量 RMSE & 132.93 & 133.53 & $-0.45$ & 1.0000 \\
+        分解 NN & 熱量 RMSE & 134.76 & 133.50 & 0.93 & 1.0000 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/nn_augmentation_inference.png}
+    \caption{增強減原圖的五折配對平均差與個別近似 $95\%$ 區間；負值有利於增強。區間不是同時區間，顯著性以八項 Holm 校正的 $p$ 值判斷，故個別區間不含零不一定代表校正後顯著。}
+    \label{fig:nn-augmentation-inference}
+\end{figure}
+
+因此本輪可說：固定 $100$ epochs 有數值改善但未通過多重校正；
+相同 $900$ 次更新下，分解 NN 的整體指標有近似統計支持，
+但沒有證明所有營養指標均改善，亦未證明分解方法勝過直接 NN。
+兩預算的增強效益不同，不能只挑顯著者作一般化結論。
+本輪僅有單次分組五折，且是在先前資料開發後追加檢定，
+八項校正無法消除跨輪探索的選擇影響，仍需新的未見資料確認。
 
 \subsection{訓練集內的直接與分解方法對照}
 
@@ -1260,6 +1341,12 @@ $293.80$ g；正重量累加使總重高估，
     測試資料的真值替換診斷顯示重量與密度誤差都會影響結果，
     且高熱量餐有明顯低估傾向。
 \end{enumerate}
+
+旋轉／鏡射的 NN 補充實驗中，固定 $100$ epochs 的整體誤差改善率為
+直接 $2.05\%$、分解 $2.94\%$，八項 Holm 校正後均未達顯著。
+相同 $900$ 次更新下，分解 NN 的整體誤差降低約 $3.03\%$，
+校正後 $p=0.0118$；熱量 RMSE 則均未達顯著。
+這項探索性結果支持特定預算下的增強效果，不能解讀為分解架構較佳。
 
 上述損失與架構補充對照是在首次測試結果已被檢視後，
 只以原訓練資料完成；食材鏈影像增強另對已檢視 test

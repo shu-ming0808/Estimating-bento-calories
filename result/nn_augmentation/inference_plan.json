@@ -1,0 +1,30 @@
+{
+  "scope": "Post-hoc exploratory inference requested after learning curves were reviewed; no refitting or test use",
+  "contrasts": "Augmented minus original within each NN architecture, not an architecture superiority test",
+  "family": "2 architectures x 2 checkpoints x 2 metrics = 8 two-sided tests; one Holm family",
+  "architectures": [
+    "direct",
+    "density_mass"
+  ],
+  "checkpoints": [
+    "epoch_100",
+    "matched_updates"
+  ],
+  "metrics": [
+    "standardized_nutrient_mae",
+    "calories_rmse"
+  ],
+  "alpha": 0.05,
+  "hypotheses": "H0: mean paired fold error difference = 0; H1: nonzero",
+  "pairing": "Mean of 3 training seeds within fold, then 5 paired folds; seeds are not independent observations",
+  "inference": "Approximate Nadeau-Bengio corrected resampled t; df=4; group-count validation/training ratio",
+  "sensitivity": "Replace group-count ratio by original dish-count ratio; same family of 8",
+  "relative_improvement": "100 * (pooled OOF baseline error - pooled OOF augmented error) / baseline; separate from equal-fold paired test",
+  "intervals": "Individual 95% corrected intervals for absolute paired differences, not simultaneous intervals",
+  "limitations": "Single fixed grouped five-fold run; approximate extension to proxy groups and nonlinear fold RMSE; prior model development and post-hoc choice remain uncorrected",
+  "source_hashes": {
+    "checkpoint_metrics.csv": "c7a8ca95a94c7dd9af7c2e304e22a8285b15f1c246cfec1f85084c8a4fcb8c4a",
+    "analysis.json": "a982d717ca3f038696ab1cfca918d0a5e2bfcf2599f6e13a389ed257453a422c",
+    "cohort.csv": "6c6f690f14d62be2f15694b7ff9510eb51c2518b4d69c033892792b1c5d7b65c"
+  }
+}

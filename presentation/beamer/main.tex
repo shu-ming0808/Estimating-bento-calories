@@ -257,6 +257,50 @@
   \footnotesize kcal; 2,753 grouped OOF meals and 506 previously viewed test meals. The test comparison is exploratory, not a new independent confirmation.
 \end{frame}
 
+\begin{frame}{NN Augmentation: Improvement at 100 Epochs}
+  \centering\scriptsize
+  \begin{tabular}{llrrr}
+    \toprule
+    Model & Metric & Original $\to$ augmented & Gain (\%) & Holm $p$ \\
+    \midrule
+    Direct NN & $S$ & $0.4614\to0.4520$ & 2.05 & 1.0000 \\
+    Mass--density NN & $S$ & $0.4645\to0.4509$ & 2.94 & 0.2592 \\
+    Direct NN & Calorie RMSE & $132.93\to132.14$ & 0.59 & 1.0000 \\
+    Mass--density NN & Calorie RMSE & $134.76\to133.41$ & 1.00 & 1.0000 \\
+    \bottomrule
+  \end{tabular}
+  \vspace{.25cm}
+  \small
+  \begin{itemize}
+    \item Train on original + 90$^\circ$ rotation + horizontal reflection; validate on original views. No test-time averaging.
+    \item Same fixed NN settings and loss weight $\lambda=1$; 60 fits across five folds and three seeds. No test data used.
+    \item Numerical gains at 100 epochs; \textbf{none survives Holm correction}. Augmented epochs cost about three times as many updates.
+  \end{itemize}
+  \footnotesize Gain $=100(E_{\rm original}-E_{\rm aug})/E_{\rm original}$. $S$: four-nutrient standardized MAE; RMSE in kcal. One Holm family covers eight tests on these two slides.
+\end{frame}
+
+\begin{frame}{Matched Updates: What Is Significant?}
+  \centering\scriptsize
+  \begin{tabular}{llrrr}
+    \toprule
+    Model & Metric & Original $\to$ augmented & Gain (\%) & Holm $p$ \\
+    \midrule
+    Direct NN & $S$ & $0.4614\to0.4545$ & 1.50 & 1.0000 \\
+    Mass--density NN & $S$ & $0.4645\to0.4505$ & 3.03 & \textbf{0.0118} \\
+    Direct NN & Calorie RMSE & $132.93\to133.53$ & $-0.45$ & 1.0000 \\
+    Mass--density NN & Calorie RMSE & $134.76\to133.50$ & 0.93 & 1.0000 \\
+    \bottomrule
+  \end{tabular}
+  \vspace{.2cm}
+  \small
+  \begin{itemize}
+    \item Compare exact 900-update checkpoints. Average seeds within fold, then analyze \textbf{five paired differences}, not 15 independent runs.
+    \item Approximate corrected paired $t$ test, df$=4$; two-sided $H_0$: mean augmentation difference $=0$. Holm adjustment across $2\times2\times2=8$ tests.
+    \item Evidence supports mass--density $S$ improvement at this budget; calorie RMSE is not significant for either NN. This does not establish an architecture winner.
+  \end{itemize}
+  \footnotesize Post-hoc exploratory inference from one grouped five-fold run; group-overlap correction is approximate. Negative gain means worse error. No new test evaluation.
+\end{frame}
+
 \begin{frame}{Error Sources: A Diagnostic Checklist}
   \centering
   \includegraphics[width=\textwidth,height=.64\textheight,keepaspectratio]{error_diagnosis_notes.jpg}
@@ -389,7 +433,7 @@
     \item On the first held-out test, mass--density NN had the lowest calorie MAE (81.18) and RMSE (114.64), but one test does not establish general superiority.
     \item The matched NN study did not give sufficient evidence that decomposition beats direct prediction.
     \item Ingredient-chain redesign reached 141.93 kcal OOF RMSE; later RMSE refinement and calibration reached 139.13. A separate augmentation/three-view study reached 134.13 OOF and 109.75 on the previously viewed test. Both follow-ups are exploratory.
-    \item High-calorie underprediction and portion estimation remain important error sources.
+    \item NN rotation/reflection gains at 100 epochs were not significant after Holm correction. At 900 updates, mass--density $S$ improved 3.03\% ($p=0.0118$); calorie RMSE gains were not significant. These are post-hoc results.
   \end{enumerate}
   \footnotesize Scope: frozen ResNet-18 features and Nutrition5k imaging conditions. Later design comparisons are exploratory training-data evidence.
 \end{frame}
@@ -400,6 +444,7 @@
     \item Thames et al. (2021), \emph{Nutrition5k: Towards Automatic Nutritional Understanding of Generic Food}, CVPR, pp. 8903--8911.
     \item He et al. (2016), \emph{Deep Residual Learning for Image Recognition}, CVPR, pp. 770--778.
     \item Nadeau and Bengio (1999), \emph{Inference for the Generalization Error}, NeurIPS 12.
+    \item Holm (1979), \emph{A Simple Sequentially Rejective Multiple Test Procedure}, Scandinavian Journal of Statistics 6(2), pp. 65--70.
   \end{itemize}
   \vfill
   Later ingredient-chain augmentation and test-time averaging are exploratory evaluations.

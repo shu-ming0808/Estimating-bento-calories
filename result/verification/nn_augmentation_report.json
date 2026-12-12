@@ -1,0 +1,109 @@
+{
+  "scope": "NN augmentation percentage and post-hoc paired inference documentation; no refit or test evaluation",
+  "inference_checks": {
+    "eight_tests_recomputed": true,
+    "ratios_checked": [
+      "group_count",
+      "original_dish_count"
+    ],
+    "degrees_of_freedom": 4,
+    "holm_family_size": 8,
+    "seeds_averaged_within_fold": true,
+    "percentages_intervals_and_adjusted_p_independently_verified": true
+  },
+  "compilation": {
+    "terminal_latex": "passed",
+    "warnings": [],
+    "editor_compile": "unavailable: MiKTeX registry access denied / setup environment"
+  },
+  "visual_review": {
+    "status": "passed",
+    "beamer_pages_inspected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "paper_pages_inspected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ]
+  },
+  "unchanged_existing_beamer_frames": 25,
+  "new_beamer_result_frames": [
+    17,
+    18
+  ],
+  "existing_local_csv_preserved": 124,
+  "sources": [
+    {
+      "path": "latex/paper.tex",
+      "sha256": "35e0304c2e620ee610f610cd7ab23547bacab0562cc5976e45e332666043b14c"
+    },
+    {
+      "path": "latex/references.bib",
+      "sha256": "6b735fc4fcb62a126ba5210477f403b1794df42aba621e39e310e663db5a8d2e"
+    },
+    {
+      "path": "presentation/beamer/main.tex",
+      "sha256": "b8fabfaa51daf487b3cdd1de8f5c2feff38153e850ceffc5114d607833a15402"
+    },
+    {
+      "path": "result/nn_augmentation/inference.json",
+      "sha256": "33a657a4c5917090bc078a1a41f56dd41ad7e2e559c8c9a83ca154307b65c5b3"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "output/pdf/meal_nutrition_beamer.pdf",
+      "pages": 29,
+      "sha256": "06c77cfb14e6525402a0c58e03c43056188887269075b571376c889c10228641"
+    },
+    {
+      "path": "output/pdf/meal_nutrition_paper.pdf",
+      "pages": 18,
+      "sha256": "186ae989fb4f62b5730c5a410ee4278093a2f4625823517730f814e51484a61e"
+    }
+  ]
+}
