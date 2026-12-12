@@ -1,0 +1,1198 @@
+{
+  "scope": "Descriptive comparison; no checkpoint/model selection or new test evaluation",
+  "seed_summary": "Pool five folds within seed (RMSE from weighted squared errors), then mean and sample SD of three seeds; not an ensemble",
+  "checkpoints": [
+    {
+      "kind": "density_mass",
+      "condition": "original",
+      "checkpoint": "epoch_100",
+      "evaluation_split": "train",
+      "standardized_nutrient_mae": 0.15530058960594204,
+      "standardized_nutrient_mae_seed_sd": 0.0023698667190614336,
+      "calories_mae": 30.245600481453298,
+      "calories_mae_seed_sd": 1.0577628337157745,
+      "calories_rmse": 44.486154012698734,
+      "calories_rmse_seed_sd": 1.7598881366044556,
+      "fat_g_mae": 2.1767464046325222,
+      "fat_g_mae_seed_sd": 0.04140344385413998,
+      "fat_g_rmse": 3.4612264015643803,
+      "fat_g_rmse_seed_sd": 0.08586658343305213,
+      "carb_g_mae": 2.7648024192600857,
+      "carb_g_mae_seed_sd": 0.03040593295411394,
+      "carb_g_rmse": 3.8711107350634344,
+      "carb_g_rmse_seed_sd": 0.0289436354471181,
+      "protein_g_mae": 2.8114470137852643,
+      "protein_g_mae_seed_sd": 0.04059464617470601,
+      "protein_g_rmse": 4.509949344515538,
+      "protein_g_rmse_seed_sd": 0.02255818794540116
+    },
+    {
+      "kind": "density_mass",
+      "condition": "original",
+      "checkpoint": "epoch_100",
+      "evaluation_split": "validation",
+      "standardized_nutrient_mae": 0.46452592488778305,
+      "standardized_nutrient_mae_seed_sd": 0.001824130164588685,
+      "calories_mae": 91.81696104576822,
+      "calories_mae_seed_sd": 0.8638664414578259,
+      "calories_rmse": 134.76005931264103,
+      "calories_rmse_seed_sd": 1.1884906371160475,
+      "fat_g_mae": 6.364997833215571,
+      "fat_g_mae_seed_sd": 0.058248976747292625,
+      "fat_g_rmse": 9.712900005455262,
+      "fat_g_rmse_seed_sd": 0.0759462539323368,
+      "carb_g_mae": 8.184776490900374,
+      "carb_g_mae_seed_sd": 0.08559044857177567,
+      "carb_g_rmse": 11.49058572383563,
+      "carb_g_rmse_seed_sd": 0.19114262719690286,
+      "protein_g_mae": 8.586212180763917,
+      "protein_g_mae_seed_sd": 0.08116292354757296,
+      "protein_g_rmse": 14.158787200068469,
+      "protein_g_rmse_seed_sd": 0.08862123731892646
+    },
+    {
+      "kind": "density_mass",
+      "condition": "original",
+      "checkpoint": "epoch_20",
+      "evaluation_split": "train",
+      "standardized_nutrient_mae": 0.21112922598887277,
+      "standardized_nutrient_mae_seed_sd": 0.0009805317637484928,
+      "calories_mae": 39.33135521493735,
+      "calories_mae_seed_sd": 0.5323265115076723,
+      "calories_rmse": 58.71557383436712,
+      "calories_rmse_seed_sd": 1.1456997203658608,
+      "fat_g_mae": 2.9521846216442036,
+      "fat_g_mae_seed_sd": 0.01589969406753627,
+      "fat_g_rmse": 4.737099945029331,
+      "fat_g_rmse_seed_sd": 0.09629556591998555,
+      "carb_g_mae": 3.82050651014384,
+      "carb_g_mae_seed_sd": 0.05497731562816087,
+      "carb_g_rmse": 5.550273505733672,
+      "carb_g_rmse_seed_sd": 0.10263515479986679,
+      "protein_g_mae": 3.9261106384928115,
+      "protein_g_mae_seed_sd": 0.012941222343084173,
+      "protein_g_rmse": 6.710313447915965,
+      "protein_g_rmse_seed_sd": 0.0722639906433471
+    },
+    {
+      "kind": "density_mass",
+      "condition": "original",
+      "checkpoint": "epoch_20",
+      "evaluation_split": "validation",
+      "standardized_nutrient_mae": 0.46182385356630345,
+      "standardized_nutrient_mae_seed_sd": 0.004094363622943516,
+      "calories_mae": 91.2198508258795,
+      "calories_mae_seed_sd": 0.9039316893972651,
+      "calories_rmse": 133.66928392647193,
+      "calories_rmse_seed_sd": 1.3323185736451457,
+      "fat_g_mae": 6.328618016429423,
+      "fat_g_mae_seed_sd": 0.10028273393351521,
+      "fat_g_rmse": 9.671848248766054,
+      "fat_g_rmse_seed_sd": 0.12162552435585096,
+      "carb_g_mae": 8.195224490636711,
+      "carb_g_mae_seed_sd": 0.11309499103305341,
+      "carb_g_rmse": 11.513497785746354,
+      "carb_g_rmse_seed_sd": 0.06799101436690208,
+      "protein_g_mae": 8.467982875680665,
+      "protein_g_mae_seed_sd": 0.09880327509186895,
+      "protein_g_rmse": 13.83825347921149,
+      "protein_g_rmse_seed_sd": 0.07177024164665757
+    },
+    {
+      "kind": "density_mass",
+      "condition": "original",
+      "checkpoint": "matched_updates",
+      "evaluation_split": "train",
+      "standardized_nutrient_mae": 0.15530058960594204,
+      "standardized_nutrient_mae_seed_sd": 0.0023698667190614336,
+      "calories_mae": 30.245600481453298,
+      "calories_mae_seed_sd": 1.0577628337157745,
+      "calories_rmse": 44.486154012698734,
+      "calories_rmse_seed_sd": 1.7598881366044556,
+      "fat_g_mae": 2.1767464046325222,
+      "fat_g_mae_seed_sd": 0.04140344385413998,
+      "fat_g_rmse": 3.4612264015643803,
+      "fat_g_rmse_seed_sd": 0.08586658343305213,
+      "carb_g_mae": 2.7648024192600857,
+      "carb_g_mae_seed_sd": 0.03040593295411394,
+      "carb_g_rmse": 3.8711107350634344,
+      "carb_g_rmse_seed_sd": 0.0289436354471181,
+      "protein_g_mae": 2.8114470137852643,
+      "protein_g_mae_seed_sd": 0.04059464617470601,
+      "protein_g_rmse": 4.509949344515538,
+      "protein_g_rmse_seed_sd": 0.02255818794540116
+    },
+    {
+      "kind": "density_mass",
+      "condition": "original",
+      "checkpoint": "matched_updates",
+      "evaluation_split": "validation",
+      "standardized_nutrient_mae": 0.46452592488778305,
+      "standardized_nutrient_mae_seed_sd": 0.001824130164588685,
+      "calories_mae": 91.81696104576822,
+      "calories_mae_seed_sd": 0.8638664414578259,
+      "calories_rmse": 134.76005931264103,
+      "calories_rmse_seed_sd": 1.1884906371160475,
+      "fat_g_mae": 6.364997833215571,
+      "fat_g_mae_seed_sd": 0.058248976747292625,
+      "fat_g_rmse": 9.712900005455262,
+      "fat_g_rmse_seed_sd": 0.0759462539323368,
+      "carb_g_mae": 8.184776490900374,
+      "carb_g_mae_seed_sd": 0.08559044857177567,
+      "carb_g_rmse": 11.49058572383563,
+      "carb_g_rmse_seed_sd": 0.19114262719690286,
+      "protein_g_mae": 8.586212180763917,
+      "protein_g_mae_seed_sd": 0.08116292354757296,
+      "protein_g_rmse": 14.158787200068469,
+      "protein_g_rmse_seed_sd": 0.08862123731892646
+    },
+    {
+      "kind": "density_mass",
+      "condition": "rotation_reflection",
+      "checkpoint": "epoch_100",
+      "evaluation_split": "train",
+      "standardized_nutrient_mae": 0.19358187553981418,
+      "standardized_nutrient_mae_seed_sd": 0.0007498039119314932,
+      "calories_mae": 37.13881890421434,
+      "calories_mae_seed_sd": 0.3877886659883941,
+      "calories_rmse": 54.50603769249188,
+      "calories_rmse_seed_sd": 0.826569191672635,
+      "fat_g_mae": 2.7367710962220673,
+      "fat_g_mae_seed_sd": 0.015724286154126483,
+      "fat_g_rmse": 4.3411492015736295,
+      "fat_g_rmse_seed_sd": 0.06799622615440647,
+      "carb_g_mae": 3.3993092677585515,
+      "carb_g_mae_seed_sd": 0.01000697063419524,
+      "carb_g_rmse": 4.785982239664858,
+      "carb_g_rmse_seed_sd": 0.03328103707309761,
+      "protein_g_mae": 3.583709460306357,
+      "protein_g_mae_seed_sd": 0.0536702496303161,
+      "protein_g_rmse": 5.837964297195171,
+      "protein_g_rmse_seed_sd": 0.10685041595364851
+    },
+    {
+      "kind": "density_mass",
+      "condition": "rotation_reflection",
+      "checkpoint": "epoch_100",
+      "evaluation_split": "validation",
+      "standardized_nutrient_mae": 0.45085651559271095,
+      "standardized_nutrient_mae_seed_sd": 0.0027238281903402854,
+      "calories_mae": 89.45381194772791,
+      "calories_mae_seed_sd": 0.5275448221051444,
+      "calories_rmse": 133.4116764285201,
+      "calories_rmse_seed_sd": 0.5702764924413988,
+      "fat_g_mae": 6.337653321532668,
+      "fat_g_mae_seed_sd": 0.026740301475537576,
+      "fat_g_rmse": 9.774174341660375,
+      "fat_g_rmse_seed_sd": 0.07373661507987511,
+      "carb_g_mae": 7.814716592680241,
+      "carb_g_mae_seed_sd": 0.06425730926671999,
+      "carb_g_rmse": 11.102121347022754,
+      "carb_g_rmse_seed_sd": 0.049695348313812344,
+      "protein_g_mae": 8.224978188134786,
+      "protein_g_mae_seed_sd": 0.06942336864014233,
+      "protein_g_rmse": 13.679311936417806,
+      "protein_g_rmse_seed_sd": 0.14256435690789673
+    },
+    {
+      "kind": "density_mass",
+      "condition": "rotation_reflection",
+      "checkpoint": "epoch_20",
+      "evaluation_split": "train",
+      "standardized_nutrient_mae": 0.22935724142912584,
+      "standardized_nutrient_mae_seed_sd": 0.0036406121982412807,
+      "calories_mae": 43.45098838615686,
+      "calories_mae_seed_sd": 1.1162745878755445,
+      "calories_rmse": 64.47527433353174,
+      "calories_rmse_seed_sd": 1.6144784107923722,
+      "fat_g_mae": 3.1992600245661733,
+      "fat_g_mae_seed_sd": 0.07338231929018846,
+      "fat_g_rmse": 5.094750501548634,
+      "fat_g_rmse_seed_sd": 0.10732031681731707,
+      "carb_g_mae": 4.115393806272361,
+      "carb_g_mae_seed_sd": 0.03104519701899151,
+      "carb_g_rmse": 5.861096689720337,
+      "carb_g_rmse_seed_sd": 0.051489489573883405,
+      "protein_g_mae": 4.252472956556333,
+      "protein_g_mae_seed_sd": 0.05994133653225781,
+      "protein_g_rmse": 7.1458779192272965,
+      "protein_g_rmse_seed_sd": 0.04791353608044664
+    },
+    {
+      "kind": "density_mass",
+      "condition": "rotation_reflection",
+      "checkpoint": "epoch_20",
+      "evaluation_split": "validation",
+      "standardized_nutrient_mae": 0.4556146289881342,
+      "standardized_nutrient_mae_seed_sd": 0.0016765559915232883,
+      "calories_mae": 90.63459988169966,
+      "calories_mae_seed_sd": 0.7614246982068124,
+      "calories_rmse": 134.48098561851333,
+      "calories_rmse_seed_sd": 1.579437345285026,
+      "fat_g_mae": 6.326471932097942,
+      "fat_g_mae_seed_sd": 0.054051213836112263,
+      "fat_g_rmse": 9.740519887958982,
+      "fat_g_rmse_seed_sd": 0.03895883769169264,
+      "carb_g_mae": 7.983935143172661,
+      "carb_g_mae_seed_sd": 0.04559956181690875,
+      "carb_g_rmse": 11.329731180862703,
+      "carb_g_rmse_seed_sd": 0.059045353382231644,
+      "protein_g_mae": 8.29885899867852,
+      "protein_g_mae_seed_sd": 0.08183110512763815,
+      "protein_g_rmse": 13.801795760648593,
+      "protein_g_rmse_seed_sd": 0.12267620916197315
+    },
+    {
+      "kind": "density_mass",
+      "condition": "rotation_reflection",
+      "checkpoint": "matched_updates",
+      "evaluation_split": "train",
+      "standardized_nutrient_mae": 0.2113867273541651,
+      "standardized_nutrient_mae_seed_sd": 0.002614720017669222,
+      "calories_mae": 39.91670670253595,
+      "calories_mae_seed_sd": 0.780866694099901,
+      "calories_rmse": 59.69384110415759,
+      "calories_rmse_seed_sd": 0.7782960213972137,
+      "fat_g_mae": 2.9550550545485925,
+      "fat_g_mae_seed_sd": 0.007478889337685781,
+      "fat_g_rmse": 4.759968556219126,
+      "fat_g_rmse_seed_sd": 0.019854145861337182,
+      "carb_g_mae": 3.815882073511908,
+      "carb_g_mae_seed_sd": 0.07452484352144607,
+      "carb_g_rmse": 5.399356105257852,
+      "carb_g_rmse_seed_sd": 0.11406370317028554,
+      "protein_g_mae": 3.8916213660628127,
+      "protein_g_mae_seed_sd": 0.06468750327598372,
+      "protein_g_rmse": 6.548509501308389,
+      "protein_g_rmse_seed_sd": 0.14573768468081594
+    },
+    {
+      "kind": "density_mass",
+      "condition": "rotation_reflection",
+      "checkpoint": "matched_updates",
+      "evaluation_split": "validation",
+      "standardized_nutrient_mae": 0.45046306406679987,
+      "standardized_nutrient_mae_seed_sd": 0.004287002703094383,
+      "calories_mae": 89.14452712613564,
+      "calories_mae_seed_sd": 0.9421102155149726,
+      "calories_rmse": 133.5041824797357,
+      "calories_rmse_seed_sd": 2.4160332907010065,
+      "fat_g_mae": 6.2435529458339145,
+      "fat_g_mae_seed_sd": 0.1014424482660062,
+      "fat_g_rmse": 9.726700843006036,
+      "fat_g_rmse_seed_sd": 0.19459970791903944,
+      "carb_g_mae": 7.947807872991016,
+      "carb_g_mae_seed_sd": 0.036182325102851826,
+      "carb_g_rmse": 11.349314764134816,
+      "carb_g_rmse_seed_sd": 0.15241765844312974,
+      "protein_g_mae": 8.195920885637051,
+      "protein_g_mae_seed_sd": 0.07137322189414645,
+      "protein_g_rmse": 13.697909915145962,
+      "protein_g_rmse_seed_sd": 0.09875707233609177
+    },
+    {
+      "kind": "direct",
+      "condition": "original",
+      "checkpoint": "epoch_100",
+      "evaluation_split": "train",
+      "standardized_nutrient_mae": 0.1375358493634974,
+      "standardized_nutrient_mae_seed_sd": 0.004786294164337151,
+      "calories_mae": 27.06276669580392,
+      "calories_mae_seed_sd": 1.3405802479788207,
+      "calories_rmse": 38.643256698756964,
+      "calories_rmse_seed_sd": 2.080969769913775,
+      "fat_g_mae": 1.8859139591036296,
+      "fat_g_mae_seed_sd": 0.0989405006229016,
+      "fat_g_rmse": 2.9532768585683513,
+      "fat_g_rmse_seed_sd": 0.19234529936732392,
+      "carb_g_mae": 2.4404977011811995,
+      "carb_g_mae_seed_sd": 0.013994472882875161,
+      "carb_g_rmse": 3.331485224947535,
+      "carb_g_rmse_seed_sd": 0.025869743211933197,
+      "protein_g_mae": 2.535622978196534,
+      "protein_g_mae_seed_sd": 0.1006868061053293,
+      "protein_g_rmse": 3.799859356705762,
+      "protein_g_rmse_seed_sd": 0.20078126924568537
+    },
+    {
+      "kind": "direct",
+      "condition": "original",
+      "checkpoint": "epoch_100",
+      "evaluation_split": "validation",
+      "standardized_nutrient_mae": 0.4614336463983533,
+      "standardized_nutrient_mae_seed_sd": 0.0009795455927297835,
+      "calories_mae": 90.9988980227339,
+      "calories_mae_seed_sd": 0.22039193645874372,
+      "calories_rmse": 132.93482160420794,
+      "calories_rmse_seed_sd": 0.0825825755462174,
+      "fat_g_mae": 6.255697203415728,
+      "fat_g_mae_seed_sd": 0.047193010916622,
+      "fat_g_rmse": 9.559469393263223,
+      "fat_g_rmse_seed_sd": 0.05418456417466508,
+      "carb_g_mae": 8.093147044278327,
+      "carb_g_mae_seed_sd": 0.053067674318689154,
+      "carb_g_rmse": 11.410989482536538,
+      "carb_g_rmse_seed_sd": 0.1017005954405004,
+      "protein_g_mae": 8.697404663870529,
+      "protein_g_mae_seed_sd": 0.054031180612883756,
+      "protein_g_rmse": 14.24640860401036,
+      "protein_g_rmse_seed_sd": 0.07692069586885347
+    },
+    {
+      "kind": "direct",
+      "condition": "original",
+      "checkpoint": "epoch_20",
+      "evaluation_split": "train",
+      "standardized_nutrient_mae": 0.1896727770220971,
+      "standardized_nutrient_mae_seed_sd": 0.0002730223265941371,
+      "calories_mae": 34.80043514344914,
+      "calories_mae_seed_sd": 0.17122969479133843,
+      "calories_rmse": 50.46795888332637,
+      "calories_rmse_seed_sd": 0.7188337713515573,
+      "fat_g_mae": 2.6486719006887367,
+      "fat_g_mae_seed_sd": 0.03890115132088836,
+      "fat_g_rmse": 4.203061902728574,
+      "fat_g_rmse_seed_sd": 0.07395198662422643,
+      "carb_g_mae": 3.4176555723077673,
+      "carb_g_mae_seed_sd": 0.02463752269384513,
+      "carb_g_rmse": 4.804497250566403,
+      "carb_g_rmse_seed_sd": 0.030757393693205,
+      "protein_g_mae": 3.6008321902031937,
+      "protein_g_mae_seed_sd": 0.03700750042346058,
+      "protein_g_rmse": 5.702884581225114,
+      "protein_g_rmse_seed_sd": 0.04557103356207478
+    },
+    {
+      "kind": "direct",
+      "condition": "original",
+      "checkpoint": "epoch_20",
+      "evaluation_split": "validation",
+      "standardized_nutrient_mae": 0.46489102966554063,
+      "standardized_nutrient_mae_seed_sd": 0.000589669679239102,
+      "calories_mae": 92.00086083877268,
+      "calories_mae_seed_sd": 0.5232629221145153,
+      "calories_rmse": 133.6285763741529,
+      "calories_rmse_seed_sd": 1.0263285904106028,
+      "fat_g_mae": 6.285889926924845,
+      "fat_g_mae_seed_sd": 0.0084199283453118,
+      "fat_g_rmse": 9.556483851230395,
+      "fat_g_rmse_seed_sd": 0.00508532060698705,
+      "carb_g_mae": 8.192383124004806,
+      "carb_g_mae_seed_sd": 0.05415068577237778,
+      "carb_g_rmse": 11.509924229122937,
+      "carb_g_rmse_seed_sd": 0.04122938034830722,
+      "protein_g_mae": 8.709938592932255,
+      "protein_g_mae_seed_sd": 0.01589700126220538,
+      "protein_g_rmse": 14.045070558257661,
+      "protein_g_rmse_seed_sd": 0.0276641586400996
+    },
+    {
+      "kind": "direct",
+      "condition": "original",
+      "checkpoint": "matched_updates",
+      "evaluation_split": "train",
+      "standardized_nutrient_mae": 0.1375358493634974,
+      "standardized_nutrient_mae_seed_sd": 0.004786294164337151,
+      "calories_mae": 27.06276669580392,
+      "calories_mae_seed_sd": 1.3405802479788207,
+      "calories_rmse": 38.643256698756964,
+      "calories_rmse_seed_sd": 2.080969769913775,
+      "fat_g_mae": 1.8859139591036296,
+      "fat_g_mae_seed_sd": 0.0989405006229016,
+      "fat_g_rmse": 2.9532768585683513,
+      "fat_g_rmse_seed_sd": 0.19234529936732392,
+      "carb_g_mae": 2.4404977011811995,
+      "carb_g_mae_seed_sd": 0.013994472882875161,
+      "carb_g_rmse": 3.331485224947535,
+      "carb_g_rmse_seed_sd": 0.025869743211933197,
+      "protein_g_mae": 2.535622978196534,
+      "protein_g_mae_seed_sd": 0.1006868061053293,
+      "protein_g_rmse": 3.799859356705762,
+      "protein_g_rmse_seed_sd": 0.20078126924568537
+    },
+    {
+      "kind": "direct",
+      "condition": "original",
+      "checkpoint": "matched_updates",
+      "evaluation_split": "validation",
+      "standardized_nutrient_mae": 0.4614336463983533,
+      "standardized_nutrient_mae_seed_sd": 0.0009795455927297835,
+      "calories_mae": 90.9988980227339,
+      "calories_mae_seed_sd": 0.22039193645874372,
+      "calories_rmse": 132.93482160420794,
+      "calories_rmse_seed_sd": 0.0825825755462174,
+      "fat_g_mae": 6.255697203415728,
+      "fat_g_mae_seed_sd": 0.047193010916622,
+      "fat_g_rmse": 9.559469393263223,
+      "fat_g_rmse_seed_sd": 0.05418456417466508,
+      "carb_g_mae": 8.093147044278327,
+      "carb_g_mae_seed_sd": 0.053067674318689154,
+      "carb_g_rmse": 11.410989482536538,
+      "carb_g_rmse_seed_sd": 0.1017005954405004,
+      "protein_g_mae": 8.697404663870529,
+      "protein_g_mae_seed_sd": 0.054031180612883756,
+      "protein_g_rmse": 14.24640860401036,
+      "protein_g_rmse_seed_sd": 0.07692069586885347
+    },
+    {
+      "kind": "direct",
+      "condition": "rotation_reflection",
+      "checkpoint": "epoch_100",
+      "evaluation_split": "train",
+      "standardized_nutrient_mae": 0.17365890224077973,
+      "standardized_nutrient_mae_seed_sd": 0.0036201722804283494,
+      "calories_mae": 32.54708829754343,
+      "calories_mae_seed_sd": 1.1324920959447367,
+      "calories_rmse": 46.159137000845355,
+      "calories_rmse_seed_sd": 1.3687969733953143,
+      "fat_g_mae": 2.366980652302582,
+      "fat_g_mae_seed_sd": 0.054624527948760215,
+      "fat_g_rmse": 3.6123448659478057,
+      "fat_g_rmse_seed_sd": 0.08454135583289377,
+      "carb_g_mae": 3.2065504156858373,
+      "carb_g_mae_seed_sd": 0.05381211521764283,
+      "carb_g_rmse": 4.34430845054186,
+      "carb_g_rmse_seed_sd": 0.06289063906159535,
+      "protein_g_mae": 3.2205111849595895,
+      "protein_g_mae_seed_sd": 0.05072282902229004,
+      "protein_g_rmse": 4.945670513533866,
+      "protein_g_rmse_seed_sd": 0.09600347235747732
+    },
+    {
+      "kind": "direct",
+      "condition": "rotation_reflection",
+      "checkpoint": "epoch_100",
+      "evaluation_split": "validation",
+      "standardized_nutrient_mae": 0.4519695669260564,
+      "standardized_nutrient_mae_seed_sd": 0.0036238563713139526,
+      "calories_mae": 89.03099861381516,
+      "calories_mae_seed_sd": 1.057582565228139,
+      "calories_rmse": 132.1445825964391,
+      "calories_rmse_seed_sd": 1.5686626706300255,
+      "fat_g_mae": 6.1537199672467855,
+      "fat_g_mae_seed_sd": 0.07706108924072362,
+      "fat_g_rmse": 9.479964535435984,
+      "fat_g_rmse_seed_sd": 0.08650579157411305,
+      "carb_g_mae": 7.942848176253178,
+      "carb_g_mae_seed_sd": 0.058420413022182316,
+      "carb_g_rmse": 11.284839013935697,
+      "carb_g_rmse_seed_sd": 0.09001863972060752,
+      "protein_g_mae": 8.469647596851773,
+      "protein_g_mae_seed_sd": 0.06150865252863256,
+      "protein_g_rmse": 14.115569360604683,
+      "protein_g_rmse_seed_sd": 0.08022085719223063
+    },
+    {
+      "kind": "direct",
+      "condition": "rotation_reflection",
+      "checkpoint": "epoch_20",
+      "evaluation_split": "train",
+      "standardized_nutrient_mae": 0.20695421711875228,
+      "standardized_nutrient_mae_seed_sd": 0.0016473195750063962,
+      "calories_mae": 38.64502380577185,
+      "calories_mae_seed_sd": 0.7262312580801777,
+      "calories_rmse": 55.69133269393243,
+      "calories_rmse_seed_sd": 1.0204965670346644,
+      "fat_g_mae": 2.82362460782918,
+      "fat_g_mae_seed_sd": 0.026984947260247517,
+      "fat_g_rmse": 4.404736642021059,
+      "fat_g_rmse_seed_sd": 0.04890948225132963,
+      "carb_g_mae": 3.8098401813165217,
+      "carb_g_mae_seed_sd": 0.05224513064809191,
+      "carb_g_rmse": 5.235817700758648,
+      "carb_g_rmse_seed_sd": 0.06186497859129887,
+      "protein_g_mae": 3.862295330626047,
+      "protein_g_mae_seed_sd": 0.0189543282283396,
+      "protein_g_rmse": 6.107327976074557,
+      "protein_g_rmse_seed_sd": 0.039150519829297174
+    },
+    {
+      "kind": "direct",
+      "condition": "rotation_reflection",
+      "checkpoint": "epoch_20",
+      "evaluation_split": "validation",
+      "standardized_nutrient_mae": 0.4537792977839327,
+      "standardized_nutrient_mae_seed_sd": 0.002625268575590096,
+      "calories_mae": 89.30517231742738,
+      "calories_mae_seed_sd": 1.030757078454675,
+      "calories_rmse": 131.78744806127236,
+      "calories_rmse_seed_sd": 0.5973982222220672,
+      "fat_g_mae": 6.137812502351024,
+      "fat_g_mae_seed_sd": 0.04630993448309112,
+      "fat_g_rmse": 9.416787597162704,
+      "fat_g_rmse_seed_sd": 0.08175834463882756,
+      "carb_g_mae": 8.012069143539387,
+      "carb_g_mae_seed_sd": 0.02908311772418743,
+      "carb_g_rmse": 11.344633419242678,
+      "carb_g_rmse_seed_sd": 0.09269069633532291,
+      "protein_g_mae": 8.525528179605873,
+      "protein_g_mae_seed_sd": 0.06399008260067716,
+      "protein_g_rmse": 14.038708264575334,
+      "protein_g_rmse_seed_sd": 0.06439382487785199
+    },
+    {
+      "kind": "direct",
+      "condition": "rotation_reflection",
+      "checkpoint": "matched_updates",
+      "evaluation_split": "train",
+      "standardized_nutrient_mae": 0.19276094729997276,
+      "standardized_nutrient_mae_seed_sd": 0.00667118490291775,
+      "calories_mae": 36.14012373475814,
+      "calories_mae_seed_sd": 2.0824583395253766,
+      "calories_rmse": 52.00607321772122,
+      "calories_rmse_seed_sd": 3.671505368902458,
+      "fat_g_mae": 2.6331869645705743,
+      "fat_g_mae_seed_sd": 0.11425286495592989,
+      "fat_g_rmse": 4.088918401718197,
+      "fat_g_rmse_seed_sd": 0.22804962709400375,
+      "carb_g_mae": 3.5284380901322283,
+      "carb_g_mae_seed_sd": 0.05610271948151982,
+      "carb_g_rmse": 4.8159520049082065,
+      "carb_g_rmse_seed_sd": 0.10915719985879133,
+      "protein_g_mae": 3.603901754311336,
+      "protein_g_mae_seed_sd": 0.0961743310192368,
+      "protein_g_rmse": 5.578850204397896,
+      "protein_g_rmse_seed_sd": 0.15084194435993112
+    },
+    {
+      "kind": "direct",
+      "condition": "rotation_reflection",
+      "checkpoint": "matched_updates",
+      "evaluation_split": "validation",
+      "standardized_nutrient_mae": 0.4545338275263107,
+      "standardized_nutrient_mae_seed_sd": 0.007058489299557562,
+      "calories_mae": 89.9515189209618,
+      "calories_mae_seed_sd": 2.2202586202362684,
+      "calories_rmse": 133.53240763052872,
+      "calories_rmse_seed_sd": 3.2302297274118543,
+      "fat_g_mae": 6.180251589868774,
+      "fat_g_mae_seed_sd": 0.09244243927679531,
+      "fat_g_rmse": 9.536763612752182,
+      "fat_g_rmse_seed_sd": 0.18587151890479917,
+      "carb_g_mae": 7.988032231404504,
+      "carb_g_mae_seed_sd": 0.06260738212464882,
+      "carb_g_rmse": 11.371004791265861,
+      "carb_g_rmse_seed_sd": 0.06678055703915957,
+      "protein_g_mae": 8.493705281511067,
+      "protein_g_mae_seed_sd": 0.1375211632684738,
+      "protein_g_rmse": 14.08745679323006,
+      "protein_g_rmse_seed_sd": 0.20123076151132466
+    }
+  ],
+  "paired_differences": [
+    {
+      "kind": "density_mass",
+      "checkpoint": "epoch_100",
+      "evaluation_split": "train",
+      "standardized_nutrient_mae": {
+        "mean_difference": 0.03828128593387215,
+        "seed_sd": 0.0027113866622639673
+      },
+      "calories_mae": {
+        "mean_difference": 6.893218422761045,
+        "seed_sd": 1.2379654031305458
+      },
+      "calories_rmse": {
+        "mean_difference": 10.019883679793148,
+        "seed_sd": 2.210091253802469
+      },
+      "fat_g_mae": {
+        "mean_difference": 0.5600246915895447,
+        "seed_sd": 0.05712674343806442
+      },
+      "fat_g_rmse": {
+        "mean_difference": 0.8799228000092492,
+        "seed_sd": 0.15346892050207664
+      },
+      "carb_g_mae": {
+        "mean_difference": 0.6345068484984653,
+        "seed_sd": 0.029204535608275604
+      },
+      "carb_g_rmse": {
+        "mean_difference": 0.9148715046014243,
+        "seed_sd": 0.058728731821960596
+      },
+      "protein_g_mae": {
+        "mean_difference": 0.7722624465210925,
+        "seed_sd": 0.09215589154782881
+      },
+      "protein_g_rmse": {
+        "mean_difference": 1.3280149526796325,
+        "seed_sd": 0.12940723743961305
+      }
+    },
+    {
+      "kind": "density_mass",
+      "checkpoint": "epoch_100",
+      "evaluation_split": "validation",
+      "standardized_nutrient_mae": {
+        "mean_difference": -0.013669409295072063,
+        "seed_sd": 0.0045284789068071206
+      },
+      "calories_mae": {
+        "mean_difference": -2.36314909804031,
+        "seed_sd": 0.9596472667773813
+      },
+      "calories_rmse": {
+        "mean_difference": -1.3483828841209042,
+        "seed_sd": 0.7666736852154074
+      },
+      "fat_g_mae": {
+        "mean_difference": -0.027344511682903416,
+        "seed_sd": 0.057614430048715214
+      },
+      "fat_g_rmse": {
+        "mean_difference": 0.061274336205109727,
+        "seed_sd": 0.053270445905226005
+      },
+      "carb_g_mae": {
+        "mean_difference": -0.3700598982201348,
+        "seed_sd": 0.09172987813844406
+      },
+      "carb_g_rmse": {
+        "mean_difference": -0.38846437681287505,
+        "seed_sd": 0.22454110378662706
+      },
+      "protein_g_mae": {
+        "mean_difference": -0.36123399262913186,
+        "seed_sd": 0.14931656828401405
+      },
+      "protein_g_rmse": {
+        "mean_difference": -0.47947526365066356,
+        "seed_sd": 0.23094116728430678
+      }
+    },
+    {
+      "kind": "density_mass",
+      "checkpoint": "epoch_20",
+      "evaluation_split": "train",
+      "standardized_nutrient_mae": {
+        "mean_difference": 0.01822801544025307,
+        "seed_sd": 0.003505867473755331
+      },
+      "calories_mae": {
+        "mean_difference": 4.119633171219498,
+        "seed_sd": 1.2898529279204125
+      },
+      "calories_rmse": {
+        "mean_difference": 5.759700499164623,
+        "seed_sd": 2.430341564431177
+      },
+      "fat_g_mae": {
+        "mean_difference": 0.24707540292197003,
+        "seed_sd": 0.08687303422889991
+      },
+      "fat_g_rmse": {
+        "mean_difference": 0.357650556519304,
+        "seed_sd": 0.20295620658029156
+      },
+      "carb_g_mae": {
+        "mean_difference": 0.29488729612852077,
+        "seed_sd": 0.030128377381065913
+      },
+      "carb_g_rmse": {
+        "mean_difference": 0.3108231839866642,
+        "seed_sd": 0.06323318974754537
+      },
+      "protein_g_mae": {
+        "mean_difference": 0.3263623180635216,
+        "seed_sd": 0.0715594875952633
+      },
+      "protein_g_rmse": {
+        "mean_difference": 0.43556447131133097,
+        "seed_sd": 0.09089620319893277
+      }
+    },
+    {
+      "kind": "density_mass",
+      "checkpoint": "epoch_20",
+      "evaluation_split": "validation",
+      "standardized_nutrient_mae": {
+        "mean_difference": -0.006209224578169266,
+        "seed_sd": 0.005743503151791584
+      },
+      "calories_mae": {
+        "mean_difference": -0.585250944179819,
+        "seed_sd": 1.4793030837408505
+      },
+      "calories_rmse": {
+        "mean_difference": 0.811701692041396,
+        "seed_sd": 2.3289167253410126
+      },
+      "fat_g_mae": {
+        "mean_difference": -0.002146084331480521,
+        "seed_sd": 0.15310179210786065
+      },
+      "fat_g_rmse": {
+        "mean_difference": 0.06867163919292747,
+        "seed_sd": 0.12581932386581685
+      },
+      "carb_g_mae": {
+        "mean_difference": -0.21128934746405084,
+        "seed_sd": 0.07856118800496871
+      },
+      "carb_g_rmse": {
+        "mean_difference": -0.18376660488365046,
+        "seed_sd": 0.05990677014174187
+      },
+      "protein_g_mae": {
+        "mean_difference": -0.169123877002144,
+        "seed_sd": 0.08582511186295608
+      },
+      "protein_g_rmse": {
+        "mean_difference": -0.03645771856289611,
+        "seed_sd": 0.18145210748676602
+      }
+    },
+    {
+      "kind": "density_mass",
+      "checkpoint": "matched_updates",
+      "evaluation_split": "train",
+      "standardized_nutrient_mae": {
+        "mean_difference": 0.05608613774822313,
+        "seed_sd": 0.0018339006118270617
+      },
+      "calories_mae": {
+        "mean_difference": 9.67110622108265,
+        "seed_sd": 0.6400501281342368
+      },
+      "calories_rmse": {
+        "mean_difference": 15.207687091458853,
+        "seed_sd": 1.3804699957410391
+      },
+      "fat_g_mae": {
+        "mean_difference": 0.7783086499160702,
+        "seed_sd": 0.040229017256405326
+      },
+      "fat_g_rmse": {
+        "mean_difference": 1.2987421546547455,
+        "seed_sd": 0.08224060605683353
+      },
+      "carb_g_mae": {
+        "mean_difference": 1.051079654251822,
+        "seed_sd": 0.06557479636961078
+      },
+      "carb_g_rmse": {
+        "mean_difference": 1.528245370194418,
+        "seed_sd": 0.11521647256728532
+      },
+      "protein_g_mae": {
+        "mean_difference": 1.0801743522775487,
+        "seed_sd": 0.06687016421402228
+      },
+      "protein_g_rmse": {
+        "mean_difference": 2.0385601567928506,
+        "seed_sd": 0.13554548265935862
+      }
+    },
+    {
+      "kind": "density_mass",
+      "checkpoint": "matched_updates",
+      "evaluation_split": "validation",
+      "standardized_nutrient_mae": {
+        "mean_difference": -0.014062860820983217,
+        "seed_sd": 0.004560267760170803
+      },
+      "calories_mae": {
+        "mean_difference": -2.6724339196326006,
+        "seed_sd": 1.7991826110774969
+      },
+      "calories_rmse": {
+        "mean_difference": -1.2558768329053482,
+        "seed_sd": 3.6042806242844763
+      },
+      "fat_g_mae": {
+        "mean_difference": -0.12144488738165649,
+        "seed_sd": 0.1516147674907943
+      },
+      "fat_g_rmse": {
+        "mean_difference": 0.013800837550772252,
+        "seed_sd": 0.25931292133852385
+      },
+      "carb_g_mae": {
+        "mean_difference": -0.2369686179093593,
+        "seed_sd": 0.05862620961276854
+      },
+      "carb_g_rmse": {
+        "mean_difference": -0.14127095970081469,
+        "seed_sd": 0.21307617487342295
+      },
+      "protein_g_mae": {
+        "mean_difference": -0.39029129512686705,
+        "seed_sd": 0.04708019463027186
+      },
+      "protein_g_rmse": {
+        "mean_difference": -0.4608772849225087,
+        "seed_sd": 0.1018950577440313
+      }
+    },
+    {
+      "kind": "direct",
+      "checkpoint": "epoch_100",
+      "evaluation_split": "train",
+      "standardized_nutrient_mae": {
+        "mean_difference": 0.03612305287728237,
+        "seed_sd": 0.008405280369015352
+      },
+      "calories_mae": {
+        "mean_difference": 5.484321601739506,
+        "seed_sd": 2.4681827306174036
+      },
+      "calories_rmse": {
+        "mean_difference": 7.5158803020883935,
+        "seed_sd": 3.449250540616015
+      },
+      "fat_g_mae": {
+        "mean_difference": 0.4810666931989525,
+        "seed_sd": 0.1528841397480588
+      },
+      "fat_g_rmse": {
+        "mean_difference": 0.6590680073794544,
+        "seed_sd": 0.2670889986157851
+      },
+      "carb_g_mae": {
+        "mean_difference": 0.7660527145046375,
+        "seed_sd": 0.06706253880522106
+      },
+      "carb_g_rmse": {
+        "mean_difference": 1.0128232255943246,
+        "seed_sd": 0.08731236229569578
+      },
+      "protein_g_mae": {
+        "mean_difference": 0.6848882067630555,
+        "seed_sd": 0.14350216127718918
+      },
+      "protein_g_rmse": {
+        "mean_difference": 1.1458111568281042,
+        "seed_sd": 0.29051512047029815
+      }
+    },
+    {
+      "kind": "direct",
+      "checkpoint": "epoch_100",
+      "evaluation_split": "validation",
+      "standardized_nutrient_mae": {
+        "mean_difference": -0.009464079472296919,
+        "seed_sd": 0.004555001177018491
+      },
+      "calories_mae": {
+        "mean_difference": -1.9678994089187256,
+        "seed_sd": 1.2512035335747778
+      },
+      "calories_rmse": {
+        "mean_difference": -0.7902390077688514,
+        "seed_sd": 1.5764568088934865
+      },
+      "fat_g_mae": {
+        "mean_difference": -0.10197723616894343,
+        "seed_sd": 0.10344977778552432
+      },
+      "fat_g_rmse": {
+        "mean_difference": -0.07950485782723919,
+        "seed_sd": 0.11203147097812796
+      },
+      "carb_g_mae": {
+        "mean_difference": -0.15029886802514922,
+        "seed_sd": 0.01345357865122406
+      },
+      "carb_g_rmse": {
+        "mean_difference": -0.12615046860084136,
+        "seed_sd": 0.07567368358895296
+      },
+      "protein_g_mae": {
+        "mean_difference": -0.227757067018756,
+        "seed_sd": 0.11140027462937407
+      },
+      "protein_g_rmse": {
+        "mean_difference": -0.13083924340567835,
+        "seed_sd": 0.15520973004986302
+      }
+    },
+    {
+      "kind": "direct",
+      "checkpoint": "epoch_20",
+      "evaluation_split": "train",
+      "standardized_nutrient_mae": {
+        "mean_difference": 0.017281440096655165,
+        "seed_sd": 0.0013784435996037087
+      },
+      "calories_mae": {
+        "mean_difference": 3.844588662322709,
+        "seed_sd": 0.6193924040604415
+      },
+      "calories_rmse": {
+        "mean_difference": 5.223373810606063,
+        "seed_sd": 0.6153447080717832
+      },
+      "fat_g_mae": {
+        "mean_difference": 0.17495270714044375,
+        "seed_sd": 0.054414548523522316
+      },
+      "fat_g_rmse": {
+        "mean_difference": 0.2016747392924859,
+        "seed_sd": 0.07023828910378027
+      },
+      "carb_g_mae": {
+        "mean_difference": 0.39218460900875424,
+        "seed_sd": 0.07469555993490132
+      },
+      "carb_g_rmse": {
+        "mean_difference": 0.4313204501922459,
+        "seed_sd": 0.08110710104854961
+      },
+      "protein_g_mae": {
+        "mean_difference": 0.2614631404228535,
+        "seed_sd": 0.05231198933019501
+      },
+      "protein_g_rmse": {
+        "mean_difference": 0.4044433948494417,
+        "seed_sd": 0.06574257575913947
+      }
+    },
+    {
+      "kind": "direct",
+      "checkpoint": "epoch_20",
+      "evaluation_split": "validation",
+      "standardized_nutrient_mae": {
+        "mean_difference": -0.011111731881607948,
+        "seed_sd": 0.003089091073063344
+      },
+      "calories_mae": {
+        "mean_difference": -2.6956885213453083,
+        "seed_sd": 0.5843195208141716
+      },
+      "calories_rmse": {
+        "mean_difference": -1.8411283128805376,
+        "seed_sd": 1.1863345551100228
+      },
+      "fat_g_mae": {
+        "mean_difference": -0.14807742457382123,
+        "seed_sd": 0.0545517393992737
+      },
+      "fat_g_rmse": {
+        "mean_difference": -0.13969625406768907,
+        "seed_sd": 0.0795338974763866
+      },
+      "carb_g_mae": {
+        "mean_difference": -0.18031398046541933,
+        "seed_sd": 0.06064137533340701
+      },
+      "carb_g_rmse": {
+        "mean_difference": -0.16529080988025946,
+        "seed_sd": 0.11338569016854567
+      },
+      "protein_g_mae": {
+        "mean_difference": -0.18441041332638322,
+        "seed_sd": 0.07330074642496774
+      },
+      "protein_g_rmse": {
+        "mean_difference": -0.006362293682326363,
+        "seed_sd": 0.06297014751561872
+      }
+    },
+    {
+      "kind": "direct",
+      "checkpoint": "matched_updates",
+      "evaluation_split": "train",
+      "standardized_nutrient_mae": {
+        "mean_difference": 0.05522509793647538,
+        "seed_sd": 0.010890509670102869
+      },
+      "calories_mae": {
+        "mean_difference": 9.077357038954215,
+        "seed_sd": 3.195218723296054
+      },
+      "calories_rmse": {
+        "mean_difference": 13.362816518964259,
+        "seed_sd": 5.235426582555236
+      },
+      "fat_g_mae": {
+        "mean_difference": 0.7472730054669449,
+        "seed_sd": 0.1954631139507296
+      },
+      "fat_g_rmse": {
+        "mean_difference": 1.1356415431498466,
+        "seed_sd": 0.35852842571556254
+      },
+      "carb_g_mae": {
+        "mean_difference": 1.087940388951029,
+        "seed_sd": 0.06871106825749856
+      },
+      "carb_g_rmse": {
+        "mean_difference": 1.4844667799606712,
+        "seed_sd": 0.1350059561694491
+      },
+      "protein_g_mae": {
+        "mean_difference": 1.0682787761148023,
+        "seed_sd": 0.19015185398044648
+      },
+      "protein_g_rmse": {
+        "mean_difference": 1.7789908476921346,
+        "seed_sd": 0.3119756563897933
+      }
+    },
+    {
+      "kind": "direct",
+      "checkpoint": "matched_updates",
+      "evaluation_split": "validation",
+      "standardized_nutrient_mae": {
+        "mean_difference": -0.006899818872042607,
+        "seed_sd": 0.006078991917713411
+      },
+      "calories_mae": {
+        "mean_difference": -1.0473791017720988,
+        "seed_sd": 2.0030350607506553
+      },
+      "calories_rmse": {
+        "mean_difference": 0.5975860263207645,
+        "seed_sd": 3.2673850903898445
+      },
+      "fat_g_mae": {
+        "mean_difference": -0.07544561354695478,
+        "seed_sd": 0.0616455303241747
+      },
+      "fat_g_rmse": {
+        "mean_difference": -0.022705780511042068,
+        "seed_sd": 0.15130228829493472
+      },
+      "carb_g_mae": {
+        "mean_difference": -0.10511481287382256,
+        "seed_sd": 0.11284844923902518
+      },
+      "carb_g_rmse": {
+        "mean_difference": -0.03998469127067613,
+        "seed_sd": 0.15706853809886726
+      },
+      "protein_g_mae": {
+        "mean_difference": -0.2036993823594635,
+        "seed_sd": 0.08396437008398182
+      },
+      "protein_g_rmse": {
+        "mean_difference": -0.15895181078029985,
+        "seed_sd": 0.18046535878153996
+      }
+    }
+  ],
+  "fold_directions": [
+    {
+      "kind": "density_mass",
+      "checkpoint": "epoch_100",
+      "improved_folds": 5,
+      "fold_differences": {
+        "0": -0.006160288900000033,
+        "1": -0.01302475000000003,
+        "2": -0.02396032140000004,
+        "3": -0.010318796799999974,
+        "4": -0.014896404433333343
+      }
+    },
+    {
+      "kind": "density_mass",
+      "checkpoint": "epoch_20",
+      "improved_folds": 5,
+      "fold_differences": {
+        "0": -0.005559132566666625,
+        "1": -0.009320085633333364,
+        "2": -0.0017257521333333692,
+        "3": -0.008594945399999998,
+        "4": -0.005858041333333341
+      }
+    },
+    {
+      "kind": "density_mass",
+      "checkpoint": "matched_updates",
+      "improved_folds": 5,
+      "fold_differences": {
+        "0": -0.01770836783333335,
+        "1": -0.011530560500000009,
+        "2": -0.01224766473333333,
+        "3": -0.016115986933333326,
+        "4": -0.01269343093333336
+      }
+    },
+    {
+      "kind": "direct",
+      "checkpoint": "epoch_100",
+      "improved_folds": 4,
+      "fold_differences": {
+        "0": 0.0002823259999999994,
+        "1": -0.005029288033333301,
+        "2": -0.009830732499999995,
+        "3": -0.010160491433333307,
+        "4": -0.02260765676666665
+      }
+    },
+    {
+      "kind": "direct",
+      "checkpoint": "epoch_20",
+      "improved_folds": 5,
+      "fold_differences": {
+        "0": -0.005043365166666647,
+        "1": -0.004572128266666642,
+        "2": -0.012903600266666704,
+        "3": -0.022026096066666778,
+        "4": -0.011000544000000001
+      }
+    },
+    {
+      "kind": "direct",
+      "checkpoint": "matched_updates",
+      "improved_folds": 3,
+      "fold_differences": {
+        "0": -0.006801961899999931,
+        "1": 0.0005556658333333298,
+        "2": 0.004410156066666671,
+        "3": -0.009713931166666578,
+        "4": -0.022951270633333354
+      }
+    }
+  ],
+  "speed": [
+    {
+      "kind": "density_mass",
+      "condition": "original",
+      "normalized_auc_s": 0.46682174776653335,
+      "normalized_auc_calorie_rmse": 134.78853263529126,
+      "matched_samples_seen": 220240.0,
+      "matched_optimization_seconds": 2.0936003521133335,
+      "full_optimization_seconds": 2.0936003521240005,
+      "full_wall_seconds": 2.5696649600286037,
+      "full_updates": 900.0
+    },
+    {
+      "kind": "density_mass",
+      "condition": "rotation_reflection",
+      "normalized_auc_s": 0.4591372028347644,
+      "normalized_auc_calorie_rmse": 134.3990876307924,
+      "matched_samples_seen": 228740.8,
+      "matched_optimization_seconds": 2.136890200093333,
+      "full_optimization_seconds": 6.140686545536543,
+      "full_wall_seconds": 6.659823306712012,
+      "full_updates": 2600.0
+    },
+    {
+      "kind": "direct",
+      "condition": "original",
+      "normalized_auc_s": 0.46652824231413337,
+      "normalized_auc_calorie_rmse": 133.84839486034454,
+      "matched_samples_seen": 220240.0,
+      "matched_optimization_seconds": 2.008940787266667,
+      "full_optimization_seconds": 2.0089407872719067,
+      "full_wall_seconds": 2.4774217466668538,
+      "full_updates": 900.0
+    },
+    {
+      "kind": "direct",
+      "condition": "rotation_reflection",
+      "normalized_auc_s": 0.4590135124701815,
+      "normalized_auc_calorie_rmse": 132.93721127207215,
+      "matched_samples_seen": 228740.8,
+      "matched_optimization_seconds": 2.028951900453334,
+      "full_optimization_seconds": 5.853514474366481,
+      "full_wall_seconds": 6.360828006624555,
+      "full_updates": 2600.0
+    }
+  ],
+  "speed_notes": "Descriptive AUC uses linear interpolation onto 101 common update-grid points over 0..900, not a selection metric. Updates use batch_size256 with smaller final batches, so sample counts differ slightly.",
+  "one_time_transformed_feature_extraction_seconds": 125.57855780003592
+}

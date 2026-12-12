@@ -1,0 +1,65 @@
+{
+  "scope": "Exploratory training-only fixed-budget augmentation study after prior test inspection",
+  "config": {
+    "hidden_dim": 256,
+    "weight_decay": 0.01,
+    "learning_rate": 0.001,
+    "batch_size": 256,
+    "max_epochs": 100,
+    "patience": 20,
+    "second_hidden_dim": 64,
+    "dropout": 0.2
+  },
+  "fixed_epochs": 100,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "loss_weight": 1.0,
+  "loss": "Standardized output MSE + final four-nutrient standardized MAE; same within architecture",
+  "kinds": [
+    "direct",
+    "density_mass"
+  ],
+  "conditions": [
+    "original",
+    "rotation_reflection"
+  ],
+  "training_views": [
+    "original",
+    "rotate_90",
+    "reflect_horizontal"
+  ],
+  "validation_views": [
+    "original"
+  ],
+  "test_time_averaging": false,
+  "folds": 5,
+  "fit_count": 60,
+  "cpu_threads": 2,
+  "checkpoints": [
+    20,
+    100
+  ],
+  "primary_metric": "four-nutrient standardized MAE",
+  "secondary_metric": "calorie RMSE in kcal",
+  "scalers": "Both input/target scalers fit original outer-training dishes only and shared across conditions",
+  "monitoring": "Original-view train and validation, eval mode, no L2 penalty; no early stopping or best-point selection",
+  "matched_updates": "epochs * ceil(original fit dishes / batch size); save exact snapshot in both conditions",
+  "time_axes": "Optimization seconds exclude scoring and feature extraction; wall seconds include monitoring",
+  "order": "Alternate condition order by fold and seed; paired initialization seeds",
+  "official_test_features_loaded": false,
+  "date_effects_analyzed": false,
+  "input_hashes": {
+    "cohort": "6c6f690f14d62be2f15694b7ff9510eb51c2518b4d69c033892792b1c5d7b65c",
+    "features": "2ab0058605eb2fa3a250320ea792768506d334d3b6bbb1ecd4a9d91c606c2e55"
+  },
+  "source_hashes": {
+    "nn_augmentation.py": "76a631ff2c01de44d8da05762a5eadd74f9d78aa945babc07bd29ce643f8883b",
+    "head_comparison.py": "29d7e5e11434b8e6ee695fe59892f57aa5276d810aa6e1846e1154e979d507ad",
+    "loss_alignment.py": "e2bd63f40e646527410bc6835464251a5a82e469224afc0dc2463b9da50cc07d"
+  },
+  "stopping_rule": "Complete fixed plan; no extension or parameter changes based on validation curves",
+  "created_at_utc": "2026-12-12T08:39:48.967831+00:00"
+}

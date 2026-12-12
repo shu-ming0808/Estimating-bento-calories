@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "models_reloaded": 60,
+  "prediction_arrays_reproduced": 240,
+  "checkpoint_metric_rows_recomputed": 360,
+  "all_group_splits_preserved": true,
+  "scalers_fit_original_training_only": true,
+  "exact_update_900_snapshots_verified": true,
+  "same_initial_predictions_paired": true,
+  "official_test_features_loaded": false,
+  "full_epoch_and_update_counts_verified": true,
+  "model_and_prediction_hashes_verified": true
+}
