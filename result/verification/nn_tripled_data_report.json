@@ -1,0 +1,54 @@
+{
+  "scope": "User clarified original N versus augmented 3N training images only, both 100 epochs",
+  "no_retraining": true,
+  "original_models_hash_unchanged": 60,
+  "original_prediction_files_hash_unchanged": 60,
+  "existing_local_csv_hash_unchanged": 124,
+  "historical_inference_unchanged": true,
+  "statistics": "Four comparisons (two methods x two metrics), Holm4; post-hoc report scope change disclosed; all remain nonsignificant",
+  "report_metrics_and_p_values_verified": true,
+  "current_documents_exclude_update_budget_comparison": true,
+  "terminal_compilation": "passed without LaTeX errors, undefined references, missing glyphs or overfull boxes",
+  "editor_compilation": "Unavailable: existing MiKTeX registry/setup environment error",
+  "visual_review": {
+    "paper_pages_inspected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "changed_beamer_slides_inspected": [
+      17,
+      18,
+      28
+    ],
+    "other_beamer_slides_pixel_identical_to_previously_reviewed_deck": 26
+  },
+  "user_author_correction_retained": true,
+  "outputs": [
+    {
+      "path": "output/pdf/meal_nutrition_paper.pdf",
+      "pages": 18,
+      "sha256": "f26d18afc53ea3e77a07f9e9ebd195342406277fe38f7cb545d496cfa640bce7"
+    },
+    {
+      "path": "output/pdf/meal_nutrition_beamer.pdf",
+      "pages": 29,
+      "sha256": "ac9944d85fac6c6690265a33b4cac350782dc8317cf6a0cf9e9dd2f6658101ec"
+    }
+  ]
+}

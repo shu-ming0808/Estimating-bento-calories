@@ -1,0 +1,372 @@
+{
+  "scope": "User-requested report: N original images versus N originals + N rotations + N reflections, 100 epochs per group",
+  "report_scope_revision": "Post-hoc report narrowed by user request on 2026-12-13. No new training. Historical broader inference is preserved unchanged.",
+  "images_per_dish": {
+    "original": 1,
+    "tripled": 3
+  },
+  "independent_train_dishes": 2753,
+  "folds": 5,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "training_epochs": 100,
+  "loss": "Existing MSE plus final standardized nutrient MAE, lambda=1; not a newly trained pure-MAE model",
+  "validation": "Same original-image validation dishes; split before augmentation; no TTA or official test",
+  "family": "2 NN methods x 2 validation metrics = 4 two-sided tests, Holm-adjusted together",
+  "inference": "Average 3 seeds within each of 5 folds, approximate corrected paired t with df4 and group ratio; original-dish ratio sensitivity",
+  "limitations": "Exploratory post-hoc scope change; approximate grouped-fold inference; Holm4 does not erase prior development or broader comparisons",
+  "source_hashes": {
+    "checkpoint_metrics.csv": "c7a8ca95a94c7dd9af7c2e304e22a8285b15f1c246cfec1f85084c8a4fcb8c4a",
+    "analysis.json": "a982d717ca3f038696ab1cfca918d0a5e2bfcf2599f6e13a389ed257453a422c",
+    "historical_inference.json": "33a657a4c5917090bc078a1a41f56dd41ad7e2e559c8c9a83ca154307b65c5b3"
+  },
+  "results": [
+    {
+      "kind": "direct",
+      "metric": "standardized_nutrient_mae",
+      "original": 0.4614336463983533,
+      "tripled": 0.4519695669260564,
+      "improvement_percent": 2.0510163370545906
+    },
+    {
+      "kind": "direct",
+      "metric": "calories_rmse",
+      "original": 132.93482160420794,
+      "tripled": 132.1445825964391,
+      "improvement_percent": 0.5944559884554869
+    },
+    {
+      "kind": "density_mass",
+      "metric": "standardized_nutrient_mae",
+      "original": 0.46452592488778305,
+      "tripled": 0.45085651559271095,
+      "improvement_percent": 2.94265800092304
+    },
+    {
+      "kind": "density_mass",
+      "metric": "calories_rmse",
+      "original": 134.76005931264103,
+      "tripled": 133.4116764285201,
+      "improvement_percent": 1.0005805065673783
+    }
+  ],
+  "intervals": [
+    {
+      "kind": "direct",
+      "metric": "standardized_nutrient_mae",
+      "analysis": "group_ratio",
+      "n_paired_folds": 5,
+      "mean_difference": -0.009469168546666651,
+      "sample_sd": 0.00848576327444097,
+      "mean_validation_training_ratio": 0.2500496031746032,
+      "variance_multiplier": 0.4500496031746032,
+      "corrected_se": 0.005692736783979789,
+      "df": 4,
+      "ci_lower": -0.025274739725726768,
+      "ci_upper": 0.006336402632393464,
+      "t_statistic": -1.663377195537005,
+      "p_two_sided": 0.1715701789349673,
+      "confidence": 0.95,
+      "p_holm_4": 0.5147105368049019,
+      "reject_at_005": false
+    },
+    {
+      "kind": "direct",
+      "metric": "standardized_nutrient_mae",
+      "analysis": "row_ratio_sensitivity",
+      "n_paired_folds": 5,
+      "mean_difference": -0.009469168546666651,
+      "sample_sd": 0.00848576327444097,
+      "mean_validation_training_ratio": 0.2500002679763869,
+      "variance_multiplier": 0.4500002679763869,
+      "corrected_se": 0.00569242475171385,
+      "df": 4,
+      "ci_lower": -0.025273873385269333,
+      "ci_upper": 0.006335536291936032,
+      "t_statistic": -1.6634683741433238,
+      "p_two_sided": 0.17155180857342742,
+      "confidence": 0.95,
+      "p_holm_4": 0.5146554257202822,
+      "reject_at_005": false
+    },
+    {
+      "kind": "direct",
+      "metric": "calories_rmse",
+      "analysis": "group_ratio",
+      "n_paired_folds": 5,
+      "mean_difference": -0.7344737259866747,
+      "sample_sd": 4.285347240187172,
+      "mean_validation_training_ratio": 0.2500496031746032,
+      "variance_multiplier": 0.4500496031746032,
+      "corrected_se": 2.874856754467608,
+      "df": 4,
+      "ci_lower": -8.71635569007308,
+      "ci_upper": 7.247408238099729,
+      "t_statistic": -0.25548185134625645,
+      "p_two_sided": 0.8109502906582862,
+      "confidence": 0.95,
+      "p_holm_4": 1.0,
+      "reject_at_005": false
+    },
+    {
+      "kind": "direct",
+      "metric": "calories_rmse",
+      "analysis": "row_ratio_sensitivity",
+      "n_paired_folds": 5,
+      "mean_difference": -0.7344737259866747,
+      "sample_sd": 4.285347240187172,
+      "mean_validation_training_ratio": 0.2500002679763869,
+      "variance_multiplier": 0.4500002679763869,
+      "corrected_se": 2.8746991768206183,
+      "df": 4,
+      "ci_lower": -8.715918184386407,
+      "ci_upper": 7.246970732413057,
+      "t_statistic": -0.2554958556738426,
+      "p_two_sided": 0.8109402039653797,
+      "confidence": 0.95,
+      "p_holm_4": 1.0,
+      "reject_at_005": false
+    },
+    {
+      "kind": "density_mass",
+      "metric": "standardized_nutrient_mae",
+      "analysis": "group_ratio",
+      "n_paired_folds": 5,
+      "mean_difference": -0.013672112306666684,
+      "sample_sd": 0.006622639792708311,
+      "mean_validation_training_ratio": 0.2500496031746032,
+      "variance_multiplier": 0.4500496031746032,
+      "corrected_se": 0.0044428466757438,
+      "df": 4,
+      "ci_lower": -0.026007432212679843,
+      "ci_upper": -0.0013367924006535224,
+      "t_statistic": -3.0773315634120473,
+      "p_two_sided": 0.03702762366782399,
+      "confidence": 0.95,
+      "p_holm_4": 0.14811049467129597,
+      "reject_at_005": false
+    },
+    {
+      "kind": "density_mass",
+      "metric": "standardized_nutrient_mae",
+      "analysis": "row_ratio_sensitivity",
+      "n_paired_folds": 5,
+      "mean_difference": -0.013672112306666684,
+      "sample_sd": 0.006622639792708311,
+      "mean_validation_training_ratio": 0.2500002679763869,
+      "variance_multiplier": 0.4500002679763869,
+      "corrected_se": 0.004442603152888614,
+      "df": 4,
+      "ci_lower": -0.02600675608484056,
+      "ci_upper": -0.0013374685284928065,
+      "t_statistic": -3.0775002484246143,
+      "p_two_sided": 0.0370215447067295,
+      "confidence": 0.95,
+      "p_holm_4": 0.148086178826918,
+      "reject_at_005": false
+    },
+    {
+      "kind": "density_mass",
+      "metric": "calories_rmse",
+      "analysis": "group_ratio",
+      "n_paired_folds": 5,
+      "mean_difference": -1.3481360529466713,
+      "sample_sd": 2.7927488927620403,
+      "mean_validation_training_ratio": 0.2500496031746032,
+      "variance_multiplier": 0.4500496031746032,
+      "corrected_se": 1.873536161223241,
+      "df": 4,
+      "ci_lower": -6.549906357186003,
+      "ci_upper": 3.85363425129266,
+      "t_statistic": -0.7195676714702248,
+      "p_two_sided": 0.5115907209162572,
+      "confidence": 0.95,
+      "p_holm_4": 1.0,
+      "reject_at_005": false
+    },
+    {
+      "kind": "density_mass",
+      "metric": "calories_rmse",
+      "analysis": "row_ratio_sensitivity",
+      "n_paired_folds": 5,
+      "mean_difference": -1.3481360529466713,
+      "sample_sd": 2.7927488927620403,
+      "mean_validation_training_ratio": 0.2500002679763869,
+      "variance_multiplier": 0.4500002679763869,
+      "corrected_se": 1.8734334683084108,
+      "df": 4,
+      "ci_lower": -6.549621235945284,
+      "ci_upper": 3.8533491300519414,
+      "t_statistic": -0.7196071148253537,
+      "p_two_sided": 0.511568900343655,
+      "confidence": 0.95,
+      "p_holm_4": 1.0,
+      "reject_at_005": false
+    }
+  ],
+  "paired_folds": [
+    {
+      "kind": "direct",
+      "metric": "standardized_nutrient_mae",
+      "fold": 0,
+      "original": 0.39855831676666664,
+      "tripled": 0.39884064276666664,
+      "difference": 0.0002823259999999994
+    },
+    {
+      "kind": "direct",
+      "metric": "standardized_nutrient_mae",
+      "fold": 1,
+      "original": 0.44327520633333334,
+      "tripled": 0.43824591830000004,
+      "difference": -0.005029288033333301
+    },
+    {
+      "kind": "direct",
+      "metric": "standardized_nutrient_mae",
+      "fold": 2,
+      "original": 0.47016916293333333,
+      "tripled": 0.46033843043333333,
+      "difference": -0.009830732499999995
+    },
+    {
+      "kind": "direct",
+      "metric": "standardized_nutrient_mae",
+      "fold": 3,
+      "original": 0.5003261545333333,
+      "tripled": 0.4901656631,
+      "difference": -0.010160491433333307
+    },
+    {
+      "kind": "direct",
+      "metric": "standardized_nutrient_mae",
+      "fold": 4,
+      "original": 0.4949484172333333,
+      "tripled": 0.4723407604666667,
+      "difference": -0.02260765676666665
+    },
+    {
+      "kind": "direct",
+      "metric": "calories_rmse",
+      "fold": 0,
+      "original": 122.7471320098,
+      "tripled": 124.97425353783332,
+      "difference": 2.2271215280333223
+    },
+    {
+      "kind": "direct",
+      "metric": "calories_rmse",
+      "fold": 1,
+      "original": 127.5902279765,
+      "tripled": 130.84693656566665,
+      "difference": 3.2567085891666494
+    },
+    {
+      "kind": "direct",
+      "metric": "calories_rmse",
+      "fold": 2,
+      "original": 135.23716514923333,
+      "tripled": 131.88330854223332,
+      "difference": -3.3538566070000115
+    },
+    {
+      "kind": "direct",
+      "metric": "calories_rmse",
+      "fold": 3,
+      "original": 140.12092092056665,
+      "tripled": 141.25124459286667,
+      "difference": 1.1303236723000225
+    },
+    {
+      "kind": "direct",
+      "metric": "calories_rmse",
+      "fold": 4,
+      "original": 138.1256050789667,
+      "tripled": 131.19293926653333,
+      "difference": -6.932665812433356
+    },
+    {
+      "kind": "density_mass",
+      "metric": "standardized_nutrient_mae",
+      "fold": 0,
+      "original": 0.4092839731,
+      "tripled": 0.40312368419999994,
+      "difference": -0.006160288900000033
+    },
+    {
+      "kind": "density_mass",
+      "metric": "standardized_nutrient_mae",
+      "fold": 1,
+      "original": 0.4422860518666667,
+      "tripled": 0.42926130186666667,
+      "difference": -0.01302475000000003
+    },
+    {
+      "kind": "density_mass",
+      "metric": "standardized_nutrient_mae",
+      "fold": 2,
+      "original": 0.4728909290666667,
+      "tripled": 0.44893060766666665,
+      "difference": -0.02396032140000004
+    },
+    {
+      "kind": "density_mass",
+      "metric": "standardized_nutrient_mae",
+      "fold": 3,
+      "original": 0.5026289526666666,
+      "tripled": 0.49231015586666665,
+      "difference": -0.010318796799999974
+    },
+    {
+      "kind": "density_mass",
+      "metric": "standardized_nutrient_mae",
+      "fold": 4,
+      "original": 0.4956156741,
+      "tripled": 0.48071926966666667,
+      "difference": -0.014896404433333343
+    },
+    {
+      "kind": "density_mass",
+      "metric": "calories_rmse",
+      "fold": 0,
+      "original": 126.47241126606667,
+      "tripled": 128.71878311966665,
+      "difference": 2.2463718535999817
+    },
+    {
+      "kind": "density_mass",
+      "metric": "calories_rmse",
+      "fold": 1,
+      "original": 133.02914140183336,
+      "tripled": 132.78742026166665,
+      "difference": -0.2417211401667032
+    },
+    {
+      "kind": "density_mass",
+      "metric": "calories_rmse",
+      "fold": 2,
+      "original": 132.7679992352,
+      "tripled": 127.64428437856668,
+      "difference": -5.123714856633313
+    },
+    {
+      "kind": "density_mass",
+      "metric": "calories_rmse",
+      "fold": 3,
+      "original": 144.42212104249998,
+      "tripled": 143.6998942571,
+      "difference": -0.7222267853999824
+    },
+    {
+      "kind": "density_mass",
+      "metric": "calories_rmse",
+      "fold": 4,
+      "original": 136.32733141336666,
+      "tripled": 133.42794207723333,
+      "difference": -2.899389336133339
+    }
+  ]
+}

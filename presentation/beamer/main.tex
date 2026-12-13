@@ -257,48 +257,47 @@
   \footnotesize kcal; 2,753 grouped OOF meals and 506 previously viewed test meals. The test comparison is exploratory, not a new independent confirmation.
 \end{frame}
 
-\begin{frame}{NN Augmentation: Improvement at 100 Epochs}
-  \centering\scriptsize
-  \begin{tabular}{llrrr}
+\begin{frame}{NN Training Data: Original $N$ vs. Augmented $3N$}
+  \centering\small
+  \begin{tabular}{lll}
     \toprule
-    Model & Metric & Original $\to$ augmented & Gain (\%) & Holm $p$ \\
+    Training group & Images used & Training length \\
     \midrule
-    Direct NN & $S$ & $0.4614\to0.4520$ & 2.05 & 1.0000 \\
-    Mass--density NN & $S$ & $0.4645\to0.4509$ & 2.94 & 0.2592 \\
-    Direct NN & Calorie RMSE & $132.93\to132.14$ & 0.59 & 1.0000 \\
-    Mass--density NN & Calorie RMSE & $134.76\to133.41$ & 1.00 & 1.0000 \\
+    Original & $N$ original images & 100 epochs \\
+    Augmented & $N$ originals + $N$ rotations & 100 epochs \\
+              & + $N$ reflections = $3N$ images & \\
     \bottomrule
   \end{tabular}
   \vspace{.25cm}
   \small
   \begin{itemize}
-    \item Train on original + 90$^\circ$ rotation + horizontal reflection; validate on original views. No test-time averaging.
-    \item Same fixed NN settings and loss weight $\lambda=1$; 60 fits across five folds and three seeds. No test data used.
-    \item Numerical gains at 100 epochs; \textbf{none survives Holm correction}. Augmented epochs cost about three times as many updates.
+    \item Add one 90$^\circ$ rotation and one horizontal reflection per training image. Keep the original image and its nutrient labels.
+    \item Fit both direct and mass--density NNs on each training group. Keep architecture, optimizer settings and loss weight $\lambda=1$ fixed.
+    \item Split dishes first, augment training only, and evaluate both groups on the same original validation images. Five folds and three seeds give 60 fits.
   \end{itemize}
-  \footnotesize Gain $=100(E_{\rm original}-E_{\rm aug})/E_{\rm original}$. $S$: four-nutrient standardized MAE; RMSE in kcal. One Holm family covers eight tests on these two slides.
+  \footnotesize $N$ counts original images in the current training fold. Tripling image rows preserves the number of independent dishes. ResNet-18 stays frozen. No test data or test-time averaging.
 \end{frame}
 
-\begin{frame}{Matched Updates: What Is Significant?}
+\begin{frame}{Original $N$ vs. Augmented $3N$: Results}
   \centering\scriptsize
   \begin{tabular}{llrrr}
     \toprule
-    Model & Metric & Original $\to$ augmented & Gain (\%) & Holm $p$ \\
+    Model & Metric & Original $N$ / Augmented $3N$ & Gain (\%) & Holm $p$ \\
     \midrule
-    Direct NN & $S$ & $0.4614\to0.4545$ & 1.50 & 1.0000 \\
-    Mass--density NN & $S$ & $0.4645\to0.4505$ & 3.03 & \textbf{0.0118} \\
-    Direct NN & Calorie RMSE & $132.93\to133.53$ & $-0.45$ & 1.0000 \\
-    Mass--density NN & Calorie RMSE & $134.76\to133.50$ & 0.93 & 1.0000 \\
+    Direct NN & $S$ & $0.4614\;/\;0.4520$ & 2.05 & 0.5147 \\
+    Mass--density NN & $S$ & $0.4645\;/\;0.4509$ & 2.94 & 0.1481 \\
+    Direct NN & Calorie RMSE & $132.93\;/\;132.14$ & 0.59 & 1.0000 \\
+    Mass--density NN & Calorie RMSE & $134.76\;/\;133.41$ & 1.00 & 1.0000 \\
     \bottomrule
   \end{tabular}
   \vspace{.2cm}
   \small
   \begin{itemize}
-    \item Compare exact 900-update checkpoints. Average seeds within fold, then analyze \textbf{five paired differences}, not 15 independent runs.
-    \item Approximate corrected paired $t$ test, df$=4$; two-sided $H_0$: mean augmentation difference $=0$. Holm adjustment across $2\times2\times2=8$ tests.
-    \item Evidence supports mass--density $S$ improvement at this budget; calorie RMSE is not significant for either NN. This does not establish an architecture winner.
+    \item Both training groups complete 100 epochs. Tripling training images reduces the overall score by 2.05\% for direct NN and 2.94\% for mass--density NN.
+    \item Average seeds within fold, then use five paired differences. Approximate corrected $t$ tests have df$=4$, with Holm adjustment across these four comparisons.
+    \item All adjusted $p$ values exceed 0.05. The observed gains need further confirmation.
   \end{itemize}
-  \footnotesize Post-hoc exploratory inference from one grouped five-fold run; group-overlap correction is approximate. Negative gain means worse error. No new test evaluation.
+  \footnotesize $S$: four-nutrient standardized MAE. RMSE in kcal. Gain $=100(E_N-E_{3N})/E_N$. One grouped five-fold study. Post-hoc exploratory inference, not independent confirmation.
 \end{frame}
 
 \begin{frame}{Error Sources: A Diagnostic Checklist}
@@ -433,7 +432,7 @@
     \item On the first held-out test, mass--density NN had the lowest calorie MAE (81.18) and RMSE (114.64), but one test does not establish general superiority.
     \item The matched NN study did not give sufficient evidence that decomposition beats direct prediction.
     \item Ingredient-chain redesign reached 141.93 kcal OOF RMSE; later RMSE refinement and calibration reached 139.13. A separate augmentation/three-view study reached 134.13 OOF and 109.75 on the previously viewed test. Both follow-ups are exploratory.
-    \item NN rotation/reflection gains at 100 epochs were not significant after Holm correction. At 900 updates, mass--density $S$ improved 3.03\% ($p=0.0118$); calorie RMSE gains were not significant. These are post-hoc results.
+    \item Training on $3N$ images rather than $N$ originals for 100 epochs reduced NN overall error by 2.05\% (direct) and 2.94\% (mass--density). Neither gain passed four-comparison Holm correction. These are exploratory results.
   \end{enumerate}
   \footnotesize Scope: frozen ResNet-18 features and Nutrition5k imaging conditions. Later design comparisons are exploratory training-data evidence.
 \end{frame}
