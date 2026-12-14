@@ -2,6 +2,8 @@
 
 GitHub 儲存庫：[Estimating-bento-calories](https://github.com/shu-ming0808/Estimating-bento-calories)。
 
+**Direct NN 的 RMSE 配對檢定。**從六組固定設定的既有 OOF 預測核對並重算四項營養×其餘五模型共20項比較；先平均同折種子，以五個配對折差作近似群組比例修正及整體Holm校正。20項均未達0.05，最小校正p為熱量對比分解Ridge的0.0684，不能宣稱Direct NN顯著優於其他方法。未重訓或重評test，見[完整結果與限制](result/direct_nn_rmse_inference/README.md)。
+
 **新增：食材鏈 NN 對照（2026-12-14）。**共用 Logistic 食材機率，將比例與總重回歸換成 NN，補齊三條路徑×兩種回歸家族。原五折、三種子、100 epochs 共 15 次新擬合；NN 食材鏈 S=0.4576，固定 Ridge 食材鏈為 0.5358，改善 14.58%。直接 NN 的 S=0.4615，與 NN 食材鏈差異未達本輪探索性 Holm 門檻，且直接 NN 熱量 RMSE 較低。未新增調參、增強或 test 評估；[六組表格、曲線與比較限制](result/ingredient_head_comparison/README.md)及 Beamer 已更新，155 項測試通過並重載核對全部 15 模型。
 
 **A4 論文圖表同步。**[論文原始碼](latex/paper.tex)與 [PDF](output/pdf/meal_nutrition_paper.pdf)已補入六組固定設定比較、食材 NN 損失與五折配對分析。`comparison_method.png` 呈現最新 Ridge／NN 六組熱量 RMSE；舊的起始／改進版本改存 `rmse_history.png`，與首次保留測試、25 折損失對照分開標示。圖檔重現：`scripts/plots/update_paper_head_figures.py`；加 `--desktop-dir` 可將同名圖片匯出供 Overleaf 替換，表格保留原生 LaTeX。

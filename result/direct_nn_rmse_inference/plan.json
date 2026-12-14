@@ -1,0 +1,33 @@
+{
+  "scope": "Post-hoc exploratory analysis requested after the six-model RMSE table was inspected",
+  "reference": "nn_direct",
+  "competitors": [
+    "ridge_direct",
+    "ridge_density_mass",
+    "ridge_ingredient",
+    "nn_density_mass",
+    "nn_ingredient"
+  ],
+  "endpoints": [
+    "calories",
+    "fat_g",
+    "carb_g",
+    "protein_g"
+  ],
+  "family_size": 20,
+  "hypotheses": "H0: mean fold RMSE difference direct-minus-other = 0; H1: difference != 0. Require negative mean and adjusted p < 0.05 for lower Direct NN RMSE.",
+  "test": "Two-sided Nadeau-Bengio-type corrected t approximation; 5 paired fold differences, df=4",
+  "aggregation": "Compute RMSE per validation fold and seed, then average seeds within fold. Do not treat seeds or individual dishes as independent model replications.",
+  "multiplicity": "Holm across all four nutrient RMSE endpoints x five competitors (20 tests)",
+  "sensitivity": "Replace validation/training proxy-group-count ratios with validation/training dish-count ratios; retain the same 20-test family",
+  "estimand": "Mean fold/seed RMSE difference, distinct from the table's per-seed pooled-OOF RMSE",
+  "no_new_training": true,
+  "official_test_features_loaded": false,
+  "source_sha256": "ce4bf7cfc5f22573a9f4b74c6ab98322e6faf6593afdf1fc320347a03f5a7995",
+  "input_sha256": {
+    "summary": "54cab67befb809d282d7f87cf1db769190115536aeed64e709174ed05403fba3",
+    "predictions": "2c9fd384eada13fbe6445f161680915493598f925463d5c64402e6876e5cd600",
+    "cohort": "6c6f690f14d62be2f15694b7ff9510eb51c2518b4d69c033892792b1c5d7b65c"
+  },
+  "created_at_utc": "2026-12-14T09:51:45.407485+00:00"
+}
