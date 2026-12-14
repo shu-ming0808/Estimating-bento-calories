@@ -1,0 +1,605 @@
+{
+  "scope": "Exploratory fixed-setting train-only comparison after prior test inspection",
+  "config": {
+    "hidden_dim": 256,
+    "weight_decay": 0.01,
+    "learning_rate": 0.001,
+    "batch_size": 256,
+    "max_epochs": 100,
+    "patience": 20,
+    "second_hidden_dim": 64,
+    "dropout": 0.2
+  },
+  "epochs": 100,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "folds": 5,
+  "new_nn_fits": 15,
+  "ridge_alpha": 1000.0,
+  "classifier_C": 1.0,
+  "classifier": "Shared Logistic; four-fold cross-fit probabilities for training; outer-training-only classifier for validation",
+  "nn_heads": {
+    "mass": "512 -> 256 -> 64 -> 1",
+    "shares": "1067 -> 256 -> 64 -> 555"
+  },
+  "nn_loss": "0.5 mass standardized MSE + 0.5 seen-ingredient share standardized MSE + 1.0 final nutrient standardized MAE",
+  "ridge_loss": "Standard Ridge squared error + L2; unchanged",
+  "constraints": "Both families clip shares/mass to nonnegative, zero unseen ingredients and normalize shares; no probability gate or top-k",
+  "selection": "No hyperparameter search or early stopping; transfer existing direct/decomposed NN settings; use epoch 100 regardless of curves",
+  "primary_metric": "S: four nutrient MAE divided by outer-training nutrient SD, averaged over nutrients then equally over five folds and seeds",
+  "reference": "Recompute fixed-alpha direct/decomposed Ridge; reuse verified original-only 100-epoch direct/decomposed NN predictions",
+  "augmentation": false,
+  "official_test_features_loaded": false,
+  "input_sha256": {
+    "cohort": "6c6f690f14d62be2f15694b7ff9510eb51c2518b4d69c033892792b1c5d7b65c",
+    "training_features": "2ab0058605eb2fa3a250320ea792768506d334d3b6bbb1ecd4a9d91c606c2e55",
+    "supervision": "6f042b85430e356ee9fa93202b4e6aa47d281ce7a4431d22d22f8f78dd5c8c5c",
+    "vocabulary": "57b74d365ccc8ef9c04c4791ec8f98b4ac6a6eb1d10615451118ba7a718e4b3d"
+  },
+  "source_sha256": "f4eaabf76554fcc9c22ea93fa386358d0a18d8746ad0b6144164d9ef326dae89",
+  "shared_probability_report_sha256": "bbd7ee563f7c0c78e8d30190d3a1def5f0b21ff1dc9fb87da8490ed4f7f1983c",
+  "stopping_rule": "Finish this fixed plan; do not change settings in response to outer validation",
+  "created_at_utc": "2026-12-14T07:29:13.403016+00:00",
+  "completed_nn_fits": 15,
+  "n_dishes": 2753,
+  "n_ingredients": 555,
+  "metrics": [
+    {
+      "model": "ridge_direct",
+      "mean_fold_S": 0.4921781402212571,
+      "pooled_oof": {
+        "calories_mae": 96.18977827656772,
+        "calories_rmse": 134.16675672026372,
+        "fat_g_mae": 6.747439725686209,
+        "fat_g_rmse": 9.852727987150523,
+        "carb_g_mae": 8.614107992223204,
+        "carb_g_rmse": 11.504531553228885,
+        "protein_g_mae": 9.272490527984552,
+        "protein_g_rmse": 13.947956439836334
+      },
+      "mean_fold_metrics": {
+        "S": 0.4921781402212571,
+        "calories_mae": 96.1893517433081,
+        "calories_rmse": 134.08785002104466,
+        "fat_g_mae": 6.747384460432607,
+        "fat_g_rmse": 9.839166214166148,
+        "carb_g_mae": 8.61427974079698,
+        "carb_g_rmse": 11.49119573048265,
+        "protein_g_mae": 9.27249952474712,
+        "protein_g_rmse": 13.840994386745457
+      }
+    },
+    {
+      "model": "ridge_density_mass",
+      "mean_fold_S": 0.5524316539375402,
+      "pooled_oof": {
+        "calories_mae": 113.45655970560125,
+        "calories_rmse": 158.2136230700638,
+        "fat_g_mae": 8.242687092377563,
+        "fat_g_rmse": 11.777558321228854,
+        "carb_g_mae": 9.208010814510276,
+        "carb_g_rmse": 12.429388132964915,
+        "protein_g_mae": 9.467689386026898,
+        "protein_g_rmse": 14.5250610919551
+      },
+      "mean_fold_metrics": {
+        "S": 0.5524316539375402,
+        "calories_mae": 113.45326060082903,
+        "calories_rmse": 157.94224677906092,
+        "fat_g_mae": 8.242186566454713,
+        "fat_g_rmse": 11.759564824346803,
+        "carb_g_mae": 9.208279114210377,
+        "carb_g_rmse": 12.407216021648999,
+        "protein_g_mae": 9.467690202628152,
+        "protein_g_rmse": 14.43311104178534
+      }
+    },
+    {
+      "model": "ridge_ingredient",
+      "mean_fold_S": 0.5357775020806729,
+      "pooled_oof": {
+        "calories_mae": 105.63882718332889,
+        "calories_rmse": 141.92720411017248,
+        "fat_g_mae": 7.425375919774164,
+        "fat_g_rmse": 10.246443448409604,
+        "carb_g_mae": 9.679767903578941,
+        "carb_g_rmse": 12.53206728953503,
+        "protein_g_mae": 9.494725643022974,
+        "protein_g_rmse": 14.261712559119156
+      },
+      "mean_fold_metrics": {
+        "S": 0.5357775020806729,
+        "calories_mae": 105.63748866919128,
+        "calories_rmse": 141.86192253179448,
+        "fat_g_mae": 7.42530014481621,
+        "fat_g_rmse": 10.236817285471824,
+        "carb_g_mae": 9.680404987984904,
+        "carb_g_rmse": 12.506842242093168,
+        "protein_g_mae": 9.494577121177011,
+        "protein_g_rmse": 14.12785465055386
+      }
+    },
+    {
+      "model": "nn_direct",
+      "mean_fold_S": 0.46145545155802975,
+      "pooled_oof": {
+        "calories_mae": 90.99889802273111,
+        "calories_rmse": 132.93482160420749,
+        "fat_g_mae": 6.255697203404279,
+        "fat_g_rmse": 9.559469393260683,
+        "carb_g_mae": 8.093147044280371,
+        "carb_g_rmse": 11.410989482520632,
+        "protein_g_mae": 8.697404663871334,
+        "protein_g_rmse": 14.246408604010709
+      },
+      "mean_fold_metrics": {
+        "S": 0.46145545155802975,
+        "calories_mae": 91.00068329887722,
+        "calories_rmse": 132.76421022701294,
+        "fat_g_mae": 6.256056054615233,
+        "fat_g_rmse": 9.549656252671095,
+        "carb_g_mae": 8.09345747777535,
+        "carb_g_rmse": 11.396972836123911,
+        "protein_g_mae": 8.69782533522079,
+        "protein_g_rmse": 14.128295255141397
+      }
+    },
+    {
+      "model": "nn_density_mass",
+      "mean_fold_S": 0.46454111615667065,
+      "pooled_oof": {
+        "calories_mae": 91.81696104575103,
+        "calories_rmse": 134.7600593126417,
+        "fat_g_mae": 6.364997833212461,
+        "fat_g_rmse": 9.712900005452683,
+        "carb_g_mae": 8.184776490891185,
+        "carb_g_rmse": 11.490585723824429,
+        "protein_g_mae": 8.586212180761144,
+        "protein_g_rmse": 14.158787200063259
+      },
+      "mean_fold_metrics": {
+        "S": 0.46454111615667065,
+        "calories_mae": 91.8173265178228,
+        "calories_rmse": 134.60380087179416,
+        "fat_g_mae": 6.365137868810214,
+        "fat_g_rmse": 9.701456591250635,
+        "carb_g_mae": 8.1851588824508,
+        "carb_g_rmse": 11.474516314755052,
+        "protein_g_mae": 8.586470348037231,
+        "protein_g_rmse": 14.031663034302499
+      }
+    },
+    {
+      "model": "nn_ingredient",
+      "mean_fold_S": 0.45764385860423534,
+      "pooled_oof": {
+        "calories_mae": 90.43986731781622,
+        "calories_rmse": 134.95332938400955,
+        "fat_g_mae": 6.259382391401364,
+        "fat_g_rmse": 9.82485630138897,
+        "carb_g_mae": 8.174538844087733,
+        "carb_g_rmse": 11.714535003000833,
+        "protein_g_mae": 8.326500079631531,
+        "protein_g_rmse": 13.888809131862962
+      },
+      "mean_fold_metrics": {
+        "S": 0.45764385860423534,
+        "calories_mae": 90.44308423506213,
+        "calories_rmse": 134.82643184509618,
+        "fat_g_mae": 6.260049167536274,
+        "fat_g_rmse": 9.803171674958419,
+        "carb_g_mae": 8.17491238429674,
+        "carb_g_rmse": 11.689106175007275,
+        "protein_g_mae": 8.326860960541685,
+        "protein_g_rmse": 13.752351424070234
+      }
+    }
+  ],
+  "runs": [
+    {
+      "outer_fold": 0,
+      "seed": 42,
+      "initialization_seed": 42,
+      "fit_count": 2201,
+      "validation_count": 552,
+      "group_overlap_count": 0,
+      "training_group_count": 64,
+      "validation_group_count": 15,
+      "plan_sha256": "e449b01d1f7493d49d06d58ae330dcba856dd5828ac5ee7aa2e14e61baa009f0",
+      "model_sha256": "6ee49a28423c015aa951d9e94c688bbca4bec541cb2d3d1084d6e274b2f4122a",
+      "model": ".local/ingredient_head_comparison/fold0_seed42/model.joblib",
+      "runtime_seconds": 10.25364760006778,
+      "inner_cache_sha256": "0890fef1a01375ea2f95b899a0ecdbd7ffd339c1e1eaa1f84e38928a19120bfd",
+      "outer_probability_sha256": "0dbdd7d4cebcf2a8383f8a4c64b84d798cf7a1d6657a05e701e8d777807b5634",
+      "reference_predictions": {
+        "direct": {
+          "path": ".local/nn_augmentation/runs/direct_fold0_seed42_original/predictions.npz",
+          "sha256": "42f9b46fcf01070fdcba0c8633a45ce9f1cf059310caf656f450b22d4c2a530d"
+        },
+        "density_mass": {
+          "path": ".local/nn_augmentation/runs/density_mass_fold0_seed42_original/predictions.npz",
+          "sha256": "7edea43445b90ec64d9e6b4bc5a431f937df8a68d3d9a1e86724cddbe485de1e"
+        }
+      }
+    },
+    {
+      "outer_fold": 0,
+      "seed": 43,
+      "initialization_seed": 43,
+      "fit_count": 2201,
+      "validation_count": 552,
+      "group_overlap_count": 0,
+      "training_group_count": 64,
+      "validation_group_count": 15,
+      "plan_sha256": "e449b01d1f7493d49d06d58ae330dcba856dd5828ac5ee7aa2e14e61baa009f0",
+      "model_sha256": "fe59b48ec54559d1495a5301f47cb09425d5113be31ba2dc7820a896ea55659e",
+      "model": ".local/ingredient_head_comparison/fold0_seed43/model.joblib",
+      "runtime_seconds": 9.938041800167412,
+      "inner_cache_sha256": "0890fef1a01375ea2f95b899a0ecdbd7ffd339c1e1eaa1f84e38928a19120bfd",
+      "outer_probability_sha256": "0dbdd7d4cebcf2a8383f8a4c64b84d798cf7a1d6657a05e701e8d777807b5634",
+      "reference_predictions": {
+        "direct": {
+          "path": ".local/nn_augmentation/runs/direct_fold0_seed43_original/predictions.npz",
+          "sha256": "24118580e7dd71e3a7a3027a6e7784aa54edc3fa13a845dd081145527fbf9174"
+        },
+        "density_mass": {
+          "path": ".local/nn_augmentation/runs/density_mass_fold0_seed43_original/predictions.npz",
+          "sha256": "618ea1d0055bb7ef3dbbee0e65c9e75f404fa3e6fcb25b88a2577203eb7d035e"
+        }
+      }
+    },
+    {
+      "outer_fold": 0,
+      "seed": 44,
+      "initialization_seed": 44,
+      "fit_count": 2201,
+      "validation_count": 552,
+      "group_overlap_count": 0,
+      "training_group_count": 64,
+      "validation_group_count": 15,
+      "plan_sha256": "e449b01d1f7493d49d06d58ae330dcba856dd5828ac5ee7aa2e14e61baa009f0",
+      "model_sha256": "c55d5169f3cdc43108017b9f6c64b4f879ae03fc51120e0eeffd7ff72dd658d9",
+      "model": ".local/ingredient_head_comparison/fold0_seed44/model.joblib",
+      "runtime_seconds": 9.534845300018787,
+      "inner_cache_sha256": "0890fef1a01375ea2f95b899a0ecdbd7ffd339c1e1eaa1f84e38928a19120bfd",
+      "outer_probability_sha256": "0dbdd7d4cebcf2a8383f8a4c64b84d798cf7a1d6657a05e701e8d777807b5634",
+      "reference_predictions": {
+        "direct": {
+          "path": ".local/nn_augmentation/runs/direct_fold0_seed44_original/predictions.npz",
+          "sha256": "4684959424ff5ba78434501a3e32841742679c183dca87337ad0b14f581f2c5e"
+        },
+        "density_mass": {
+          "path": ".local/nn_augmentation/runs/density_mass_fold0_seed44_original/predictions.npz",
+          "sha256": "4ab30f38fe758caceab1b9ce8d0f91a84d9b497e74f9fcdd182d24b88e2d7ebb"
+        }
+      }
+    },
+    {
+      "outer_fold": 1,
+      "seed": 42,
+      "initialization_seed": 142,
+      "fit_count": 2204,
+      "validation_count": 549,
+      "group_overlap_count": 0,
+      "training_group_count": 63,
+      "validation_group_count": 16,
+      "plan_sha256": "e449b01d1f7493d49d06d58ae330dcba856dd5828ac5ee7aa2e14e61baa009f0",
+      "model_sha256": "b5b64ac22caa730a1beeb791e1b6a5c0a7b98291e16d83319e7ef0dddc5e553b",
+      "model": ".local/ingredient_head_comparison/fold1_seed42/model.joblib",
+      "runtime_seconds": 9.2445630999282,
+      "inner_cache_sha256": "cb2a4f67700721070f05a70504e0c9b75bd94d822aec011d623bb49fe93bb980",
+      "outer_probability_sha256": "98052ad895036fdf59efd121115cea55251c340af18444526a5ad985a6fef47b",
+      "reference_predictions": {
+        "direct": {
+          "path": ".local/nn_augmentation/runs/direct_fold1_seed42_original/predictions.npz",
+          "sha256": "9edd3ac9743906597017b0b768b5cb762e99804a3351ac94dfed3943bc3c872c"
+        },
+        "density_mass": {
+          "path": ".local/nn_augmentation/runs/density_mass_fold1_seed42_original/predictions.npz",
+          "sha256": "936fe78d0d9baaad02a842f53b1767734e75579fe29e048ca654b4a89c104cbc"
+        }
+      }
+    },
+    {
+      "outer_fold": 1,
+      "seed": 43,
+      "initialization_seed": 143,
+      "fit_count": 2204,
+      "validation_count": 549,
+      "group_overlap_count": 0,
+      "training_group_count": 63,
+      "validation_group_count": 16,
+      "plan_sha256": "e449b01d1f7493d49d06d58ae330dcba856dd5828ac5ee7aa2e14e61baa009f0",
+      "model_sha256": "5be804ab73c5a1b3ec36e0fa85c66cced4eb5fc8f6e309d1fefd17d80efd9091",
+      "model": ".local/ingredient_head_comparison/fold1_seed43/model.joblib",
+      "runtime_seconds": 9.32564130006358,
+      "inner_cache_sha256": "cb2a4f67700721070f05a70504e0c9b75bd94d822aec011d623bb49fe93bb980",
+      "outer_probability_sha256": "98052ad895036fdf59efd121115cea55251c340af18444526a5ad985a6fef47b",
+      "reference_predictions": {
+        "direct": {
+          "path": ".local/nn_augmentation/runs/direct_fold1_seed43_original/predictions.npz",
+          "sha256": "bfe17c922bcb019ccceba88fb708cd4da07513dac52d4e88ebdce7f9254d1559"
+        },
+        "density_mass": {
+          "path": ".local/nn_augmentation/runs/density_mass_fold1_seed43_original/predictions.npz",
+          "sha256": "9d825e5b0ce7e0f915299eea38ffbc3f2e53c8d74d3e6a54652c50791298d361"
+        }
+      }
+    },
+    {
+      "outer_fold": 1,
+      "seed": 44,
+      "initialization_seed": 144,
+      "fit_count": 2204,
+      "validation_count": 549,
+      "group_overlap_count": 0,
+      "training_group_count": 63,
+      "validation_group_count": 16,
+      "plan_sha256": "e449b01d1f7493d49d06d58ae330dcba856dd5828ac5ee7aa2e14e61baa009f0",
+      "model_sha256": "ec1ecec57d7656b97c59ad3adcca955dbe60d0b8f32bff5479e62f38e30078ff",
+      "model": ".local/ingredient_head_comparison/fold1_seed44/model.joblib",
+      "runtime_seconds": 9.892905900022015,
+      "inner_cache_sha256": "cb2a4f67700721070f05a70504e0c9b75bd94d822aec011d623bb49fe93bb980",
+      "outer_probability_sha256": "98052ad895036fdf59efd121115cea55251c340af18444526a5ad985a6fef47b",
+      "reference_predictions": {
+        "direct": {
+          "path": ".local/nn_augmentation/runs/direct_fold1_seed44_original/predictions.npz",
+          "sha256": "2e55a577540380fb0795fec1fba6a209d78b9285aad4481e1343e6a54623a67a"
+        },
+        "density_mass": {
+          "path": ".local/nn_augmentation/runs/density_mass_fold1_seed44_original/predictions.npz",
+          "sha256": "590fc26795847b3cc3d5f12c8676acbc0e0287a9243dd588debbfc66a31618e1"
+        }
+      }
+    },
+    {
+      "outer_fold": 2,
+      "seed": 42,
+      "initialization_seed": 242,
+      "fit_count": 2202,
+      "validation_count": 551,
+      "group_overlap_count": 0,
+      "training_group_count": 63,
+      "validation_group_count": 16,
+      "plan_sha256": "e449b01d1f7493d49d06d58ae330dcba856dd5828ac5ee7aa2e14e61baa009f0",
+      "model_sha256": "c6b413f0f5892411266a09aa07a4604f9f0ceaf46b393bac7d30dfebed0ee2ff",
+      "model": ".local/ingredient_head_comparison/fold2_seed42/model.joblib",
+      "runtime_seconds": 9.845900400076061,
+      "inner_cache_sha256": "58917e24c372f5b5439e4355e72a24625c7a180bb5dc62cf11201cb46bd44646",
+      "outer_probability_sha256": "1ce1bb5ae46a679abf19c1ebf8526ae743777a9751af5ece4321a3bd8c10fd42",
+      "reference_predictions": {
+        "direct": {
+          "path": ".local/nn_augmentation/runs/direct_fold2_seed42_original/predictions.npz",
+          "sha256": "6c58f0128cda3379a71724b3037f8a9bf04199448e566574937f802aabf9d919"
+        },
+        "density_mass": {
+          "path": ".local/nn_augmentation/runs/density_mass_fold2_seed42_original/predictions.npz",
+          "sha256": "08fba08a792002c9ad7486aaa75c3c770aaf15178105990324d9438c39cdba35"
+        }
+      }
+    },
+    {
+      "outer_fold": 2,
+      "seed": 43,
+      "initialization_seed": 243,
+      "fit_count": 2202,
+      "validation_count": 551,
+      "group_overlap_count": 0,
+      "training_group_count": 63,
+      "validation_group_count": 16,
+      "plan_sha256": "e449b01d1f7493d49d06d58ae330dcba856dd5828ac5ee7aa2e14e61baa009f0",
+      "model_sha256": "e3509c366f8f3198d5d8c83780e5dd465feb5fe5fb7bbb9bc970e89b27badaff",
+      "model": ".local/ingredient_head_comparison/fold2_seed43/model.joblib",
+      "runtime_seconds": 9.4332252999302,
+      "inner_cache_sha256": "58917e24c372f5b5439e4355e72a24625c7a180bb5dc62cf11201cb46bd44646",
+      "outer_probability_sha256": "1ce1bb5ae46a679abf19c1ebf8526ae743777a9751af5ece4321a3bd8c10fd42",
+      "reference_predictions": {
+        "direct": {
+          "path": ".local/nn_augmentation/runs/direct_fold2_seed43_original/predictions.npz",
+          "sha256": "905814ffd8477ab8682d5cddb9e8fdd36377e3d0443b4d7d7da9ac9de649afeb"
+        },
+        "density_mass": {
+          "path": ".local/nn_augmentation/runs/density_mass_fold2_seed43_original/predictions.npz",
+          "sha256": "96d110dcfbaed907167e357f9c617d26168551a96f0d16997983ae30f5b9c1b9"
+        }
+      }
+    },
+    {
+      "outer_fold": 2,
+      "seed": 44,
+      "initialization_seed": 244,
+      "fit_count": 2202,
+      "validation_count": 551,
+      "group_overlap_count": 0,
+      "training_group_count": 63,
+      "validation_group_count": 16,
+      "plan_sha256": "e449b01d1f7493d49d06d58ae330dcba856dd5828ac5ee7aa2e14e61baa009f0",
+      "model_sha256": "5724990454c235a11c8c02d0ab8a00798124f14551c06613755f72ecd809b9a3",
+      "model": ".local/ingredient_head_comparison/fold2_seed44/model.joblib",
+      "runtime_seconds": 9.09265310014598,
+      "inner_cache_sha256": "58917e24c372f5b5439e4355e72a24625c7a180bb5dc62cf11201cb46bd44646",
+      "outer_probability_sha256": "1ce1bb5ae46a679abf19c1ebf8526ae743777a9751af5ece4321a3bd8c10fd42",
+      "reference_predictions": {
+        "direct": {
+          "path": ".local/nn_augmentation/runs/direct_fold2_seed44_original/predictions.npz",
+          "sha256": "8512d98677fdcff9f5ae47a251701589e440864a964f1508e0414fcbd7976275"
+        },
+        "density_mass": {
+          "path": ".local/nn_augmentation/runs/density_mass_fold2_seed44_original/predictions.npz",
+          "sha256": "75fd0a4bdda367a168fb7b4add34580966a71302014eaea68bce4e78dd4a52ed"
+        }
+      }
+    },
+    {
+      "outer_fold": 3,
+      "seed": 42,
+      "initialization_seed": 342,
+      "fit_count": 2202,
+      "validation_count": 551,
+      "group_overlap_count": 0,
+      "training_group_count": 63,
+      "validation_group_count": 16,
+      "plan_sha256": "e449b01d1f7493d49d06d58ae330dcba856dd5828ac5ee7aa2e14e61baa009f0",
+      "model_sha256": "e008283d2850bd8b7c4f904880e97729f2ee9cc0e97e58c162cae0e3e88dbf36",
+      "model": ".local/ingredient_head_comparison/fold3_seed42/model.joblib",
+      "runtime_seconds": 9.212339299963787,
+      "inner_cache_sha256": "464283657aff93207c70e18cedc3b8cb77c69b533a9c496d246935a88a7d999a",
+      "outer_probability_sha256": "41a09a6ba343e06e67c7602b6ddc3fe89bb983d14ae38ab79a4454288b4d2cbf",
+      "reference_predictions": {
+        "direct": {
+          "path": ".local/nn_augmentation/runs/direct_fold3_seed42_original/predictions.npz",
+          "sha256": "24cc5be32e14e1d17d7f8319f46c0ec3c94db76bbe13638192a52c0b65df923c"
+        },
+        "density_mass": {
+          "path": ".local/nn_augmentation/runs/density_mass_fold3_seed42_original/predictions.npz",
+          "sha256": "85b01124cba3712d3f741d6f519ee5008ef5b7fbf6c6db82af8a66ef0d8846c0"
+        }
+      }
+    },
+    {
+      "outer_fold": 3,
+      "seed": 43,
+      "initialization_seed": 343,
+      "fit_count": 2202,
+      "validation_count": 551,
+      "group_overlap_count": 0,
+      "training_group_count": 63,
+      "validation_group_count": 16,
+      "plan_sha256": "e449b01d1f7493d49d06d58ae330dcba856dd5828ac5ee7aa2e14e61baa009f0",
+      "model_sha256": "b0c4141af106b42d0e06ffba9944d2f4215f1ef0835a64824a45f4e9db5de7d5",
+      "model": ".local/ingredient_head_comparison/fold3_seed43/model.joblib",
+      "runtime_seconds": 9.172621299978346,
+      "inner_cache_sha256": "464283657aff93207c70e18cedc3b8cb77c69b533a9c496d246935a88a7d999a",
+      "outer_probability_sha256": "41a09a6ba343e06e67c7602b6ddc3fe89bb983d14ae38ab79a4454288b4d2cbf",
+      "reference_predictions": {
+        "direct": {
+          "path": ".local/nn_augmentation/runs/direct_fold3_seed43_original/predictions.npz",
+          "sha256": "c6f7c0feb70d6ad2397a1610d01bf4922fe3bd36e426d9e5b323b93976fb91b8"
+        },
+        "density_mass": {
+          "path": ".local/nn_augmentation/runs/density_mass_fold3_seed43_original/predictions.npz",
+          "sha256": "2ea550cc0066d4effcf0b5548b847d1776182b196c0729a9c0f9d5ffdd840e7d"
+        }
+      }
+    },
+    {
+      "outer_fold": 3,
+      "seed": 44,
+      "initialization_seed": 344,
+      "fit_count": 2202,
+      "validation_count": 551,
+      "group_overlap_count": 0,
+      "training_group_count": 63,
+      "validation_group_count": 16,
+      "plan_sha256": "e449b01d1f7493d49d06d58ae330dcba856dd5828ac5ee7aa2e14e61baa009f0",
+      "model_sha256": "e4073b2b905d4fe3c2332e036fd5b248e88c015bdd683731fd042112d9b9d4c7",
+      "model": ".local/ingredient_head_comparison/fold3_seed44/model.joblib",
+      "runtime_seconds": 9.482218800112605,
+      "inner_cache_sha256": "464283657aff93207c70e18cedc3b8cb77c69b533a9c496d246935a88a7d999a",
+      "outer_probability_sha256": "41a09a6ba343e06e67c7602b6ddc3fe89bb983d14ae38ab79a4454288b4d2cbf",
+      "reference_predictions": {
+        "direct": {
+          "path": ".local/nn_augmentation/runs/direct_fold3_seed44_original/predictions.npz",
+          "sha256": "4ff0f3b455aebd33a2e45d848ba361baa8b1642c1ccd3bf7d562d1bd47e04fc2"
+        },
+        "density_mass": {
+          "path": ".local/nn_augmentation/runs/density_mass_fold3_seed44_original/predictions.npz",
+          "sha256": "cf1dfbf1004dc928801361f30bf94f1c3adf64024e53ea4147f1029b52210391"
+        }
+      }
+    },
+    {
+      "outer_fold": 4,
+      "seed": 42,
+      "initialization_seed": 442,
+      "fit_count": 2203,
+      "validation_count": 550,
+      "group_overlap_count": 0,
+      "training_group_count": 63,
+      "validation_group_count": 16,
+      "plan_sha256": "e449b01d1f7493d49d06d58ae330dcba856dd5828ac5ee7aa2e14e61baa009f0",
+      "model_sha256": "6cc7c922157e9cd939fb129f1f51bfee5c4ba6513ab3e5c215c4dc05f2c060e3",
+      "model": ".local/ingredient_head_comparison/fold4_seed42/model.joblib",
+      "runtime_seconds": 8.704252199968323,
+      "inner_cache_sha256": "05c7f4734bc00729740c63e2931765c2ac3b5997ed1c9ea2e46422c84aaf3bc8",
+      "outer_probability_sha256": "635e8d10cc988275efa222c376bf1c66cd92625fa3e3b90352f9476da729ee7f",
+      "reference_predictions": {
+        "direct": {
+          "path": ".local/nn_augmentation/runs/direct_fold4_seed42_original/predictions.npz",
+          "sha256": "b2909ba0108e0d851c17cdcacea0b266acb929a5fd472b6401a55b98918651fe"
+        },
+        "density_mass": {
+          "path": ".local/nn_augmentation/runs/density_mass_fold4_seed42_original/predictions.npz",
+          "sha256": "4aad306c3320737f5f409a8a3cecf78550254b3997a4d2061ec96e1043be4d47"
+        }
+      }
+    },
+    {
+      "outer_fold": 4,
+      "seed": 43,
+      "initialization_seed": 443,
+      "fit_count": 2203,
+      "validation_count": 550,
+      "group_overlap_count": 0,
+      "training_group_count": 63,
+      "validation_group_count": 16,
+      "plan_sha256": "e449b01d1f7493d49d06d58ae330dcba856dd5828ac5ee7aa2e14e61baa009f0",
+      "model_sha256": "e6092e12d0d239b0b2566f9021d4cc2ce2ddc87e18cab5e2ec204aa512dfcc65",
+      "model": ".local/ingredient_head_comparison/fold4_seed43/model.joblib",
+      "runtime_seconds": 8.48761499999091,
+      "inner_cache_sha256": "05c7f4734bc00729740c63e2931765c2ac3b5997ed1c9ea2e46422c84aaf3bc8",
+      "outer_probability_sha256": "635e8d10cc988275efa222c376bf1c66cd92625fa3e3b90352f9476da729ee7f",
+      "reference_predictions": {
+        "direct": {
+          "path": ".local/nn_augmentation/runs/direct_fold4_seed43_original/predictions.npz",
+          "sha256": "0e5e39f214f4a89f430171eef14d1661402f456d9d69759c1075e559d9db2387"
+        },
+        "density_mass": {
+          "path": ".local/nn_augmentation/runs/density_mass_fold4_seed43_original/predictions.npz",
+          "sha256": "589d5ab303391a8e4e76caabd7e8de0be480f45f29ea9c66e5739b967ac38196"
+        }
+      }
+    },
+    {
+      "outer_fold": 4,
+      "seed": 44,
+      "initialization_seed": 444,
+      "fit_count": 2203,
+      "validation_count": 550,
+      "group_overlap_count": 0,
+      "training_group_count": 63,
+      "validation_group_count": 16,
+      "plan_sha256": "e449b01d1f7493d49d06d58ae330dcba856dd5828ac5ee7aa2e14e61baa009f0",
+      "model_sha256": "fb373192eda1f4058eb2bdf3a1a7cb5e625e67e8fd66de1a26348bccec10bb51",
+      "model": ".local/ingredient_head_comparison/fold4_seed44/model.joblib",
+      "runtime_seconds": 8.82797779981047,
+      "inner_cache_sha256": "05c7f4734bc00729740c63e2931765c2ac3b5997ed1c9ea2e46422c84aaf3bc8",
+      "outer_probability_sha256": "635e8d10cc988275efa222c376bf1c66cd92625fa3e3b90352f9476da729ee7f",
+      "reference_predictions": {
+        "direct": {
+          "path": ".local/nn_augmentation/runs/direct_fold4_seed44_original/predictions.npz",
+          "sha256": "105f4985d84982b84418ecacca74369026aa34eb35b638559d16a72ef42e72fa"
+        },
+        "density_mass": {
+          "path": ".local/nn_augmentation/runs/density_mass_fold4_seed44_original/predictions.npz",
+          "sha256": "36129243a45f4961fb7af71108e6bf52565f23d63e7029c6fa9eb4faceda958d"
+        }
+      }
+    }
+  ],
+  "runtime_seconds": 143.60925000021234,
+  "output_sha256": "2c9fd384eada13fbe6445f161680915493598f925463d5c64402e6876e5cd600",
+  "mass_allocation_max_error_g": {
+    "ridge_ingredient": 1.7053025658242404e-13,
+    "nn_ingredient": 1.1368683772161603e-13
+  },
+  "limitations": [
+    "Classifier remains Logistic in both chains; this is a regression-head family comparison, not an entirely neural classifier/chain.",
+    "Fixed transferred NN settings, not an equally exhaustive best-model search; stage labels, losses and parameter counts differ across paths.",
+    "Existing training data and original test were used in earlier development; these OOF results are exploratory, not a new independent test.",
+    "Seeds are not independent data replications. No test set loaded, no best epoch selection, no new significant-result claim."
+  ]
+}

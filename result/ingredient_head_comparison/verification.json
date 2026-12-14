@@ -1,0 +1,97 @@
+{
+  "new_models_verified": 15,
+  "checks": [
+    {
+      "outer_fold": 0,
+      "seed": 42,
+      "model_reloaded": true,
+      "predictions_and_metrics_recomputed": true
+    },
+    {
+      "outer_fold": 0,
+      "seed": 43,
+      "model_reloaded": true,
+      "predictions_and_metrics_recomputed": true
+    },
+    {
+      "outer_fold": 0,
+      "seed": 44,
+      "model_reloaded": true,
+      "predictions_and_metrics_recomputed": true
+    },
+    {
+      "outer_fold": 1,
+      "seed": 42,
+      "model_reloaded": true,
+      "predictions_and_metrics_recomputed": true
+    },
+    {
+      "outer_fold": 1,
+      "seed": 43,
+      "model_reloaded": true,
+      "predictions_and_metrics_recomputed": true
+    },
+    {
+      "outer_fold": 1,
+      "seed": 44,
+      "model_reloaded": true,
+      "predictions_and_metrics_recomputed": true
+    },
+    {
+      "outer_fold": 2,
+      "seed": 42,
+      "model_reloaded": true,
+      "predictions_and_metrics_recomputed": true
+    },
+    {
+      "outer_fold": 2,
+      "seed": 43,
+      "model_reloaded": true,
+      "predictions_and_metrics_recomputed": true
+    },
+    {
+      "outer_fold": 2,
+      "seed": 44,
+      "model_reloaded": true,
+      "predictions_and_metrics_recomputed": true
+    },
+    {
+      "outer_fold": 3,
+      "seed": 42,
+      "model_reloaded": true,
+      "predictions_and_metrics_recomputed": true
+    },
+    {
+      "outer_fold": 3,
+      "seed": 43,
+      "model_reloaded": true,
+      "predictions_and_metrics_recomputed": true
+    },
+    {
+      "outer_fold": 3,
+      "seed": 44,
+      "model_reloaded": true,
+      "predictions_and_metrics_recomputed": true
+    },
+    {
+      "outer_fold": 4,
+      "seed": 42,
+      "model_reloaded": true,
+      "predictions_and_metrics_recomputed": true
+    },
+    {
+      "outer_fold": 4,
+      "seed": 43,
+      "model_reloaded": true,
+      "predictions_and_metrics_recomputed": true
+    },
+    {
+      "outer_fold": 4,
+      "seed": 44,
+      "model_reloaded": true,
+      "predictions_and_metrics_recomputed": true
+    }
+  ],
+  "fixed_ridge_chain_reproduces_previous": true,
+  "official_test_features_loaded": false
+}

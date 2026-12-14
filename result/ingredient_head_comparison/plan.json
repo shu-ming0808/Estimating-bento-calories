@@ -1,0 +1,46 @@
+{
+  "scope": "Exploratory fixed-setting train-only comparison after prior test inspection",
+  "config": {
+    "hidden_dim": 256,
+    "weight_decay": 0.01,
+    "learning_rate": 0.001,
+    "batch_size": 256,
+    "max_epochs": 100,
+    "patience": 20,
+    "second_hidden_dim": 64,
+    "dropout": 0.2
+  },
+  "epochs": 100,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "folds": 5,
+  "new_nn_fits": 15,
+  "ridge_alpha": 1000.0,
+  "classifier_C": 1.0,
+  "classifier": "Shared Logistic; four-fold cross-fit probabilities for training; outer-training-only classifier for validation",
+  "nn_heads": {
+    "mass": "512 -> 256 -> 64 -> 1",
+    "shares": "1067 -> 256 -> 64 -> 555"
+  },
+  "nn_loss": "0.5 mass standardized MSE + 0.5 seen-ingredient share standardized MSE + 1.0 final nutrient standardized MAE",
+  "ridge_loss": "Standard Ridge squared error + L2; unchanged",
+  "constraints": "Both families clip shares/mass to nonnegative, zero unseen ingredients and normalize shares; no probability gate or top-k",
+  "selection": "No hyperparameter search or early stopping; transfer existing direct/decomposed NN settings; use epoch 100 regardless of curves",
+  "primary_metric": "S: four nutrient MAE divided by outer-training nutrient SD, averaged over nutrients then equally over five folds and seeds",
+  "reference": "Recompute fixed-alpha direct/decomposed Ridge; reuse verified original-only 100-epoch direct/decomposed NN predictions",
+  "augmentation": false,
+  "official_test_features_loaded": false,
+  "input_sha256": {
+    "cohort": "6c6f690f14d62be2f15694b7ff9510eb51c2518b4d69c033892792b1c5d7b65c",
+    "training_features": "2ab0058605eb2fa3a250320ea792768506d334d3b6bbb1ecd4a9d91c606c2e55",
+    "supervision": "6f042b85430e356ee9fa93202b4e6aa47d281ce7a4431d22d22f8f78dd5c8c5c",
+    "vocabulary": "57b74d365ccc8ef9c04c4791ec8f98b4ac6a6eb1d10615451118ba7a718e4b3d"
+  },
+  "source_sha256": "f4eaabf76554fcc9c22ea93fa386358d0a18d8746ad0b6144164d9ef326dae89",
+  "shared_probability_report_sha256": "bbd7ee563f7c0c78e8d30190d3a1def5f0b21ff1dc9fb87da8490ed4f7f1983c",
+  "stopping_rule": "Finish this fixed plan; do not change settings in response to outer validation",
+  "created_at_utc": "2026-12-14T07:29:13.403016+00:00"
+}

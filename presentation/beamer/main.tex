@@ -4,6 +4,8 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 \graphicspath{{figures/}}
 \setbeamertemplate{navigation symbols}{}
 
@@ -31,28 +33,51 @@
   \footnotesize Four primary models were evaluated first on held-out test data. Later ingredient-chain experiments also use the previously viewed test split and are exploratory.
 \end{frame}
 
-\begin{frame}{Traditional Pipeline vs. End-to-End NN}
-  \begin{columns}[T]
-    \column{.48\textwidth}\raggedright
-    \begin{block}{Ingredient-wise pipeline}
-      Detect ingredients $\to$ estimate mass $\to$ sum nutrient-table values.
-    \end{block}
-    \small Labels: ingredient presence and mass.\par
-    Strength: inspect each stage.\par
-    Risk: errors propagate.
-    \column{.48\textwidth}\raggedright
-    \begin{block}{Direct nutrient prediction}
-      Meal image $\to$ neural network $\to$ whole-meal nutrients.
-    \end{block}
-    \small Labels: meal nutrient totals.\par
-    Strength: learn the final target.\par
-    Risk: errors are harder to localize.
-  \end{columns}
-  \vspace{.3cm}
-  \begin{block}{Where this study fits}
-    The ingredient chain is staged; the direct NN predicts totals; mass $\times$ density provides intermediate quantities.
-  \end{block}
-  \footnotesize The pretrained ResNet-18 encoder is frozen. Here ``end-to-end'' describes the prediction path, not training the entire image network.
+\begin{frame}{Three Prediction Paths}
+  \centering
+  \begin{tikzpicture}[
+    x=1cm,y=1cm,
+    box/.style={draw=structure.fg,rounded corners=2pt,fill=structure.fg!5,
+      align=center,minimum height=.75cm,font=\scriptsize,inner sep=5pt},
+    flow/.style={-{Latex[length=2mm]},thick,draw=structure.fg},
+    label/.style={font=\small\bfseries,text=structure.fg,anchor=west}
+  ]
+    \node[box,text width=1.1cm] (z) at (.4,0) {$z_i$\\$\in\mathbb R^{512}$};
+    \coordinate (fork) at (1.45,0);
+    \draw[thick,draw=structure.fg] (z.east)--(fork);
+    \draw[thick,draw=structure.fg] (1.45,2.1)--(1.45,-2.75);
+
+    \node[label] at (2.05,2.85) {Direct prediction};
+    \node[box,text width=2.0cm] (direct) at (3.15,2.1) {Ridge / NN};
+    \node[box,text width=3.5cm] (directout) at (8.05,2.1)
+      {Four meal nutrients\\$\widehat{\mathbf y}_i\in\mathbb R^4$};
+    \draw[flow] (1.45,2.1)--(direct);
+    \draw[flow] (direct)--(directout);
+
+    \node[label] at (2.05,1.15) {Mass--density decomposition};
+    \node[box,text width=3.25cm] (density) at (3.8,.4)
+      {Ridge / NN\\Mass $\widehat m_i$ + densities $\widehat{\mathbf q}_i$};
+    \node[box,text width=2.6cm] (product) at (8.45,.4)
+      {$\widehat{\mathbf y}_i=\widehat m_i\widehat{\mathbf q}_i$};
+    \draw[flow] (1.45,.4)--(density);
+    \draw[flow] (density)--(product);
+
+    \node[label] at (2.05,-.5) {Ingredient chain};
+    \node[box,text width=1.85cm] (presence) at (3.1,-1.4)
+      {Logistic\\Probabilities $\widehat{\mathbf p}_i$};
+    \node[box,text width=2.15cm] (shares) at (6,-1.4)
+      {Ridge / NN\\$[z_i,\widehat{\mathbf p}_i]\mapsto\widehat{\mathbf s}_i$};
+    \node[box,text width=2.15cm] (mass) at (6,-2.75)
+      {Ridge / NN\\$z_i\mapsto\widehat m_i$};
+    \node[box,text width=2.15cm,minimum height=1.1cm] (sum) at (9,-2.05)
+      {$\widehat{\mathbf w}_i=\widehat m_i\widehat{\mathbf s}_i$\\[2pt]
+       $\widehat{\mathbf y}_i=\sum_j\widehat w_{ij}\mathbf c_j$};
+    \draw[flow] (1.45,-1.4)--(presence);
+    \draw[flow] (presence)--(shares);
+    \draw[flow] (1.45,-2.75)--(mass);
+    \draw[flow] (shares.east)--++(.35,0)-|(sum.north);
+    \draw[flow] (mass.east)--++(.35,0)-|(sum.south);
+  \end{tikzpicture}
 \end{frame}
 
 \begin{frame}{Study Workflow}
@@ -134,7 +159,7 @@
     Direct & NN or Ridge $\to$ four meal nutrients $\widehat{\mathbf y}$ \\
     Mass--density & Predict mass $\widehat m$ and four per-gram densities $\widehat{\mathbf q}$;
       $\widehat{\mathbf y}=\widehat m\widehat{\mathbf q}$ \\
-    Ingredient chain & Predict ingredient presence and mass; sum
+    Ingredient chain & Shared Logistic; Ridge or NN predicts mass and shares; sum
       $\widehat y_k=\sum_j\widehat w_jc_{jk}$ \\
     \bottomrule
   \end{tabular}
@@ -143,6 +168,23 @@
     \item Final NN heads: $512\to256\to64\to4$ (direct) or $\to5$ (mass plus densities).
     \item The ingredient chain is a training-fold extension, with extra ingredient labels.
   \end{itemize}
+\end{frame}
+
+\begin{frame}{Ingredient Chain: Ridge and NN Heads}
+  \small
+  \begin{itemize}
+    \item Both chains share Logistic probabilities, original RGB features and the same five folds.
+    \item Ridge: one mass model and one share model, both $\alpha=1000$.
+    \item NN mass head: $512\to256\to64\to1$. NN share head: $1067\to256\to64\to555$.
+    \item Both chains normalize nonnegative shares and allocate predicted total mass before summing nutrient-table values.
+  \end{itemize}
+  \[
+    \mathcal L_{\mathrm{NN}}=
+    0.5\mathcal L_{m,\mathrm{MSE}}+
+    0.5\mathcal L_{s,\mathrm{MSE}}+
+    \mathcal L_{\mathrm{nutrient,MAE}}.
+  \]
+  \footnotesize Training-only scales. Fixed 100 epochs, three seeds, Dropout 0.2, weight decay 0.01, lr 0.001, batch 256. No augmentation, early stopping or new search. This compares complete head-training methods with different losses.
 \end{frame}
 
 \begin{frame}{Model Selection and Evidence Scope}
@@ -326,22 +368,33 @@
   \end{itemize}
 \end{frame}
 
-\begin{frame}{Three Paths on the Original Training Folds}
+\begin{frame}{Six Models: A Fixed-Setting OOF Comparison}
   \centering\scriptsize
-  \begin{tabular}{lrrrr}
+  \begin{tabular}{lrrr}
     \toprule
-    Path & Calories & Fat & Carb & Protein \\
+    Method & $S$ & Calorie MAE & Calorie RMSE \\
     \midrule
-    Direct Ridge & 96.19 & 6.75 & 8.61 & 9.27 \\
-    Mass--density Ridge & 110.75 & 7.96 & 9.36 & 9.70 \\
-    Initial ingredient chain & 200.20 & 10.95 & 16.87 & 16.11 \\
+    Direct Ridge & 0.4922 & 96.19 & 134.17 \\
+    Mass--density Ridge & 0.5524 & 113.46 & 158.21 \\
+    Logistic + Ridge chain & 0.5358 & 105.64 & 141.93 \\
+    Direct NN & 0.4615 & 91.00 & \textbf{132.93} \\
+    Mass--density NN & 0.4645 & 91.82 & 134.76 \\
+    Logistic + NN chain & \textbf{0.4576} & \textbf{90.44} & 134.95 \\
     \bottomrule
   \end{tabular}
-  \vspace{.4cm}
+  \vspace{.25cm}
   \begin{itemize}
-    \item MAE on the same 2,753 training meals in the original five group folds.
-    \item The initial ingredient chain used extra labels and a different tuning procedure. The table identifies bottlenecks rather than a pure architecture effect.
+    \item NN chain improves $S$ by 14.58\% over Ridge chain. Post-hoc approximate Holm $p=0.0096$.
+    \item NN chain improves $S$ by 0.83\% over direct NN. Holm $p=0.6965$ gives insufficient evidence of superiority.
+    \item Calorie RMSE remains lower for direct NN.
   \end{itemize}
+  \footnotesize 2,753 original train meals, same five folds. Ridge $\alpha=1000$ throughout. NN: 100 epochs, three seeds, final-MAE loss. $S$ averages fold/seed scores. Calorie metrics pool OOF dishes per seed, then average seeds (kcal). Extra labels/losses differ across paths. No new test.
+\end{frame}
+
+\begin{frame}{Ingredient NN: Training and Validation Curves}
+  \centering
+  \includegraphics[width=\textwidth,height=.66\textheight,keepaspectratio]{ingredient_nn_learning_curves.png}
+  \par\scriptsize Thick lines average five folds and three seeds. Thin lines average seeds within fold. Dashed lines show fixed Ridge-chain validation error. All runs finish 100 epochs without selecting the best point.
 \end{frame}
 
 \begin{frame}{Fair NN Comparison: Does Decomposition Win?}
@@ -431,7 +484,7 @@
     \item Mass--density NN calorie RMSE fell from 146.60 to 140.95 kcal after head tuning; direct NN was nearly unchanged.
     \item On the first held-out test, mass--density NN had the lowest calorie MAE (81.18) and RMSE (114.64), but one test does not establish general superiority.
     \item The matched NN study did not give sufficient evidence that decomposition beats direct prediction.
-    \item Ingredient-chain redesign reached 141.93 kcal OOF RMSE; later RMSE refinement and calibration reached 139.13. A separate augmentation/three-view study reached 134.13 OOF and 109.75 on the previously viewed test. Both follow-ups are exploratory.
+    \item The added Logistic + NN chain reduces $S$ by 14.58\% versus the fixed Ridge chain. Its 0.83\% gain versus direct NN is inconclusive, and its calorie RMSE is higher (134.95 versus 132.93).
     \item Training on $3N$ images rather than $N$ originals for 100 epochs reduced NN overall error by 2.05\% (direct) and 2.94\% (mass--density). Neither gain passed four-comparison Holm correction. These are exploratory results.
   \end{enumerate}
   \footnotesize Scope: frozen ResNet-18 features and Nutrition5k imaging conditions. Later design comparisons are exploratory training-data evidence.

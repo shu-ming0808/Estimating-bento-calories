@@ -2,6 +2,8 @@
 
 GitHub 儲存庫：[Estimating-bento-calories](https://github.com/shu-ming0808/Estimating-bento-calories)。
 
+**新增：食材鏈 NN 對照（2026-12-14）。**共用 Logistic 食材機率，將比例與總重回歸換成 NN，補齊三條路徑×兩種回歸家族。原五折、三種子、100 epochs 共 15 次新擬合；NN 食材鏈 S=0.4576，固定 Ridge 食材鏈為 0.5358，改善 14.58%。直接 NN 的 S=0.4615，與 NN 食材鏈差異未達本輪探索性 Holm 門檻，且直接 NN 熱量 RMSE 較低。未新增調參、增強或 test 評估；[六組表格、曲線與比較限制](result/ingredient_head_comparison/README.md)及 Beamer 已更新，155 項測試通過並重載核對全部 15 模型。
+
 **CSV 政策更新：**食材鏈 RMSE 調參 PR #5 已整合。所有 CSV 改留本機供 Beamer 分析，從 Git 取消追蹤，並以忽略規則、提交前檢查及 GitHub 工作流程防止重新加入。檔案原位置不變；新 clone 需另備資料與固定 cohort，見 [本機 CSV 位置與備份](docs/local_csv_policy.md)。下方舊紀錄中的「納入版本控制」描述當時狀態。
 
 **最新：原始 N 張與增強 3N 張訓練影像的 NN 比較（2026-12-13 整理）。**原始組只用原圖；增強組保留原圖並加入每張圖的 90°旋轉與水平鏡射，合併為三倍訓練影像。兩組均用相同設定訓練 100 epochs，五折三種子共 60 次擬合，使用相同原圖驗證餐點。驗證 S 為直接 0.4614→0.4520、分解 0.4645→0.4509。未讀取 test，CSV 與模型保留本機；[比較設計與結果](result/nn_augmentation/README.md)及[調參紀錄](docs/tuning_journal.md)已更新。
@@ -50,7 +52,7 @@ flowchart LR
     D --> E["共同影像特徵<br/>每張 512 維"]
     E --> F["Ridge 與 NN<br/>直接營養／密度×預測重量<br/>四組主比較已完成五折"]
     E --> G["Logistic 食材存在機率<br/>已完成五折"]
-    G --> H["條件食材重量 → 營養加總<br/>初版完成、待調整"]
+    G --> H["影像＋機率 → 食材比例<br/>總重分配 → 營養加總<br/>Logistic＋Ridge／NN 對照完成"]
 ~~~
 
 影像轉換在 DataLoader 載入時執行，毋須將整份資料預先展開為大型像素張量。共用特徵存成 NPZ，包含 dish_id 與標註，便於核對順序。
@@ -62,6 +64,7 @@ flowchart LR
 | RGB 張量與固定特徵 | scripts/extract_features.py；data/features/train_resnet18.npz、test_resnet18.npz |
 | 營養模型主比較 | scripts/run_head_comparison.py；Ridge／NN × 直接／分解四組，完成巢狀五折 |
 | 食材鏈延伸 | 食材重量與比例版本完成固定五折，保留原結果 |
+| 食材鏈 Ridge／NN 對照 | scripts/run_ingredient_head_comparison.py、summarize_ingredient_head_comparison.py；三路徑×兩家族固定設定比較，15 個新 NN 模型 |
 | 食材辨識 | scripts/run_ingredient_presence.py、run_ingredient_chain.py；已完成 2753×555 折外食材機率 |
 
 實際執行狀態與形狀請見 [前處理摘要](result/preprocessing/summary.json) 和 [特徵摘要](result/features/summary.json)。特徵擷取不等於已驗證營養預測準確度。
@@ -172,7 +175,7 @@ uv run --extra features --extra analysis pytest
 
 ## 資料與實驗界線
 
-- 影像骨幹維持固定，已完成 Ridge／NN 直接與分解四組的交叉驗證及 506 筆留出測試。測試未用於選參、early stopping 或重訓；食材鏈仍僅作訓練集驗證的延伸。
+- 影像骨幹維持固定，四個主要模型先完成選參與凍結，再作 506 筆留出測試；後續方法開發屬探索。食材鏈增強曾描述先前已檢視的 test；本輪食材鏈 Ridge／NN 對照只使用訓練折外驗證，未重評 test。
 - 保留官方 train/test；train 已依 79 個洛杉磯拍攝日期代理群組固定五折，每組只在一折。日期並非官方餐盤系列 ID；test 不參與選模。
 - 原始 CSV 無表頭，實際格式為 6 個固定欄位，加上每種食材 7 欄。解析程式依實際檔案撰寫。
 - 現有影像全部對應 cafe1。cafe2 原檔保留，但其整餐營養零值問題使它不納入本版標註。
