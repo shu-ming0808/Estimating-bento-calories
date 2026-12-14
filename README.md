@@ -4,6 +4,8 @@ GitHub 儲存庫：[Estimating-bento-calories](https://github.com/shu-ming0808/E
 
 **新增：食材鏈 NN 對照（2026-12-14）。**共用 Logistic 食材機率，將比例與總重回歸換成 NN，補齊三條路徑×兩種回歸家族。原五折、三種子、100 epochs 共 15 次新擬合；NN 食材鏈 S=0.4576，固定 Ridge 食材鏈為 0.5358，改善 14.58%。直接 NN 的 S=0.4615，與 NN 食材鏈差異未達本輪探索性 Holm 門檻，且直接 NN 熱量 RMSE 較低。未新增調參、增強或 test 評估；[六組表格、曲線與比較限制](result/ingredient_head_comparison/README.md)及 Beamer 已更新，155 項測試通過並重載核對全部 15 模型。
 
+**A4 論文圖表同步。**[論文原始碼](latex/paper.tex)與 [PDF](output/pdf/meal_nutrition_paper.pdf)已補入六組固定設定比較、食材 NN 損失與五折配對分析。`comparison_method.png` 呈現最新 Ridge／NN 六組熱量 RMSE；舊的起始／改進版本改存 `rmse_history.png`，與首次保留測試、25 折損失對照分開標示。圖檔重現：`scripts/plots/update_paper_head_figures.py`；加 `--desktop-dir` 可將同名圖片匯出供 Overleaf 替換，表格保留原生 LaTeX。
+
 **CSV 政策更新：**食材鏈 RMSE 調參 PR #5 已整合。所有 CSV 改留本機供 Beamer 分析，從 Git 取消追蹤，並以忽略規則、提交前檢查及 GitHub 工作流程防止重新加入。檔案原位置不變；新 clone 需另備資料與固定 cohort，見 [本機 CSV 位置與備份](docs/local_csv_policy.md)。下方舊紀錄中的「納入版本控制」描述當時狀態。
 
 **最新：原始 N 張與增強 3N 張訓練影像的 NN 比較（2026-12-13 整理）。**原始組只用原圖；增強組保留原圖並加入每張圖的 90°旋轉與水平鏡射，合併為三倍訓練影像。兩組均用相同設定訓練 100 epochs，五折三種子共 60 次擬合，使用相同原圖驗證餐點。驗證 S 為直接 0.4614→0.4520、分解 0.4645→0.4509。未讀取 test，CSV 與模型保留本機；[比較設計與結果](result/nn_augmentation/README.md)及[調參紀錄](docs/tuning_journal.md)已更新。

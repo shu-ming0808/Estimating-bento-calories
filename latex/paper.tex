@@ -197,6 +197,9 @@
 直接神經網路為 $84.13$ kcal；
 但訓練資料的重複分組驗證未提供分解方法
 優於直接方法的足夠證據。
+後續補齊三條路徑的 Ridge／NN 固定設定對照，
+NN 食材鏈的四項營養標準化 MAE 較 Ridge 食材鏈低約 $14.58\%$，
+但未提供其優於直接 NN 的足夠證據。
 分解模型的重量與密度預測可用於誤差診斷，
 測試中高熱量餐則有低估傾向。
 後續損失與架構對照均在已檢視測試結果後使用訓練資料完成，
@@ -437,7 +440,7 @@ ImageNet 預訓練 ResNet-18~\cite{he2016deep}。
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.85\textwidth]{figures/resnet18_tensor_architecture.png}
-  \caption{本研究固定 ResNet-18 特徵與三條下游預測路徑的示意；並非原 Nutrition5k 論文網路的直接重現。}
+  \caption{本研究固定 ResNet-18 特徵與三條下游預測路徑的示意；圖中食材支路為早期 Ridge 版本，後續補充 NN 預測頭，見第~\ref{sec:ingredient-nn-design}~節。此圖並非原 Nutrition5k 論文網路的直接重現。}
   \label{fig:architecture}
 \end{figure}
 
@@ -516,10 +519,36 @@ $p_{ij}=P(a_{ij}=1\mid\mathbf{x}_i)$。
 產生該部分餐點的折外食材機率作重量模型輸入；
 外層驗證餐點的機率則由未看過該外層群組的分類器產生。
 
+\subsubsection{以食材比例分配總重及 NN 擴充}
+\label{sec:ingredient-nn-design}
+後續將逐食材重量回歸改為比例與總重的分解。
+訓練比例為 $s_{ij}=w_{ij}/\sum_h w_{ih}$；
+以 $[\mathbf{x}_i,\mathbf{p}_i]$ 預測各食材比例，
+以 $\mathbf{x}_i$ 另行預測整餐總重。
+比例分數截為非負，將訓練未見食材設為零，再正規化為和等於一；
+若整列為零，使用該訓練部分的平均食材比例。
+最後分配重量並查表加總：
+\begin{equation}
+  \widehat w_{ij}=\widehat m_i\widehat s_{ij},\qquad
+  \widehat y^{\mathrm{C}}_{ik}
+    =\widehat m_i\sum_{j=1}^{J}\widehat s_{ij}c_{jk},\qquad
+  \sum_j\widehat s_{ij}=1.
+  \label{eq:ingredient-share-chain}
+\end{equation}
+比例以食材重量總和定義；總重預測則使用原整餐重量標註，
+兩者可能有標註差異，不在前處理中強制改寫。
+
+此比例鏈分別使用 Ridge 與 NN 預測頭。
+兩版共用 Logistic 所預測的食材機率及相同營養表，
+僅替換比例、總重的回歸階段。
+因此「NN 食材鏈」是 Logistic＋NN，並非所有階段皆為神經網路。
+分類器的 cross-fitting 與外層驗證安排沿用前述程序。
+
 \subsection{統計學習比較方法}
 直接與分解兩條路徑各有 Ridge 版本，
 並可在相同固定特徵上比較神經網路預測頭；
-原版食材鏈則是 Logistic 分類加 Ridge 重量估計的另一條路徑。
+原版食材鏈為 Logistic 分類加 Ridge 重量估計，
+後續比例鏈另補齊 Logistic＋Ridge 與 Logistic＋NN 兩版。
 Ridge 的正則化係數及神經網路設定只在訓練部分選擇，
 標準化器亦只對各次擬合的訓練部分估計。
 核心三路比較使用相同餐點 ID、固定群組驗證折、
@@ -562,6 +591,8 @@ Ridge 的正則化係數及神經網路設定只在訓練部分選擇，
           & 四個指定模型在保留測試集的預測誤差。 \\
         方法及設計對照 & $2{,}753$ 筆訓練資料的固定或重複分組五折
           & 直接與分解、損失及正則化設定的差異。 \\
+        食材鏈回歸頭補充 & 原五折、三種子、固定 $100$ epochs；不重評 test
+          & 三條路徑的 Ridge／NN 固定設定對照。 \\
         中間步驟診斷 & 測試集真值替換；訓練側食材鏈折外預測
           & 重量、密度與食材重量造成的誤差線索。 \\
         \bottomrule
@@ -577,7 +608,7 @@ Ridge 的正則化係數及神經網路設定只在訓練部分選擇，
 各模型均依餐點編號對齊資料；輸入與目標的標準化尺度
 只由當次訓練部分估計。
 
-表~\ref{tab:experiment-models} 列出主要四模型。
+表~\ref{tab:experiment-models} 列出主要四模型及後續兩種食材比例鏈。
 直接方法預測四項整餐營養；分解方法先預測總重與
 四項每克營養，再相乘為整餐營養。
 Ridge 與 NN 共用影像特徵，但使用不同預測頭。
@@ -585,7 +616,7 @@ Ridge 與 NN 共用影像特徵，但使用不同預測頭。
 
 \begin{table}[H]
     \centering
-    \caption{四組主要比較模型。}
+    \caption{三條預測路徑與兩種回歸頭。前四組為首次保留測試的主要模型，食材鏈兩版為後續訓練資料補充對照。}
     \label{tab:experiment-models}
     \begin{tabularx}{\linewidth}{llY}
         \toprule
@@ -602,6 +633,10 @@ Ridge 與 NN 共用影像特徵，但使用不同預測頭。
 
         分解 NN & 全連接網路
         & 預測總重與四項每克營養，再相乘。 \\
+        Ridge 食材鏈 & Logistic＋Ridge
+        & 共用食材機率，Ridge 估計比例與總重，再查表加總。 \\
+        NN 食材鏈 & Logistic＋NN
+        & 共用食材機率，NN 估計比例與總重，再查表加總。 \\
         \bottomrule
     \end{tabularx}
 \end{table}
@@ -796,6 +831,30 @@ $90^\circ$ 逆時針旋轉與水平鏡射，與原圖共三個視角；
 形成「訓練是否增強」與「推論是否平均」的四組對照，
 不依官方測試結果挑選旋轉角度或正則化參數。
 
+\paragraph{補齊食材比例鏈的 Ridge／NN 對照。}
+保留原五折、原圖及 Logistic $C=1$ 的食材機率，
+三條 Ridge 路徑均固定 $\alpha=1000$；
+食材 NN 的總重網路為 $512\to256\to64\to1$，
+比例網路為 $1067\to256\to64\to555$。
+沿用 Dropout $0.2$、weight decay $0.01$、learning rate $0.001$、
+batch size $256$，五折與三種子共新增 $15$ 次聯合擬合。
+各次固定訓練 $100$ epochs，驗證僅監看，不作 early stopping 或選最佳 epoch。
+輸入、目標尺度與未見食材遮罩均由當折訓練部分建立。
+損失設為
+\begin{equation}
+  \mathcal L_{\mathrm{C,NN}}
+  =0.5\ell_{m,\mathrm{MSE}}+0.5\ell_{s,\mathrm{MSE}}
+   +\ell_{\mathrm{nutrient,MAE}},
+  \label{eq:ingredient-nn-loss}
+\end{equation}
+其中前兩項分別為總重與訓練曾出現食材比例的標準化平均平方誤差，
+後一項為加總後四項整餐營養的標準化 MAE。
+兩個中間任務各占一半權重；此為事前固定的設定，未搜尋其最佳權重。
+直接、分解 NN 重用已核對特徵、ID 與設定的原圖 $100$-epoch、
+最終 MAE 權重 $\lambda=1$ 結果。
+本輪未加入影像增強、未讀 test，亦未新增參數搜尋；
+比較完整的預測頭訓練方法，不能將差異完全歸因於非線性或鏈的結構。
+
 \subsection{配對推論與判讀界線}
 
 損失對照的主要比較為「內層選 $\lambda$ 程序減去固定
@@ -844,6 +903,14 @@ $\lambda=0$」的標準化 MAE。
 \end{equation}
 正值代表誤差下降；彙整改善率與等權折差的檢定是不同摘要，並不混用。
 
+食材 NN 補充分析另對 $S$ 作三個事後配對比較，
+分別以 Ridge 食材鏈、直接 NN 與分解 NN 為對照。
+每折先平均三種子，以 $J=5$、自由度 $4$ 及
+式~\eqref{eq:experiment-corrected-variance} 作近似推論，
+三項 $p$ 一起作 Holm 校正；不將三種子視為額外獨立樣本。
+此分析與前述 $25$ 折的四項損失對照分屬不同實驗家族，
+兩者區間亦皆為個別近似區間。
+
 % ==================================================
 % 第五節：結果與討論
 % ==================================================
@@ -857,7 +924,7 @@ $\lambda=0$」的標準化 MAE。
 下文標示「測試」或「折外驗證」，不把後續探索結果
 視為新的獨立測試確認。
 
-\subsection{三條路徑起始與影像增強前版本的折外 RMSE}
+\subsection{先前調參與食材鏈重設的折外 RMSE}
 
 圖~\ref{fig:results-rmse-tuning} 將三條路徑的起始與影像增強前版本
 在相同 $2{,}753$ 筆訓練餐點及日期代理群組五折下的熱量
@@ -867,34 +934,8 @@ $\lambda=0$」的標準化 MAE。
 
 \begin{figure}[H]
     \centering
-    \begin{tikzpicture}[x=1cm,y=0.014cm]
-        \draw[->] (1.0,0)--(1.0,285) node[above,font=\small] {RMSE（kcal）};
-        \foreach \v in {0,70,140,210,280}{
-            \draw (0.93,\v)--(1.0,\v);
-            \node[anchor=east,font=\small] at (0.83,\v) {\v};
-        }
-        \draw (1.0,0)--(11.7,0);
-        \fill[gray!65] (1.9,0) rectangle (2.65,132.79);
-        \fill[black!80] (2.72,0) rectangle (3.47,132.79);
-        \fill[gray!65] (5.0,0) rectangle (5.75,146.60);
-        \fill[black!80] (5.82,0) rectangle (6.57,140.95);
-        \fill[gray!65] (8.1,0) rectangle (8.85,261.01);
-        \fill[black!80] (8.92,0) rectangle (9.67,141.93);
-        \node[font=\small] at (2.275,180) {132.79};
-        \node[font=\small] at (3.095,143) {132.79};
-        \node[font=\small] at (5.375,190) {146.60};
-        \node[font=\small] at (6.195,152) {140.95};
-        \node[font=\small] at (8.475,272) {261.01};
-        \node[font=\small] at (9.295,152) {141.93};
-        \node[font=\small] at (2.685,-24) {直接 NN};
-        \node[font=\small] at (5.785,-24) {分解 NN};
-        \node[font=\small] at (8.885,-24) {食材鏈};
-        \fill[gray!65] (2.1,297) rectangle (2.42,306);
-        \node[anchor=west,font=\small] at (2.55,301.5) {起始版本};
-        \fill[black!80] (6.15,297) rectangle (6.47,306);
-        \node[anchor=west,font=\small] at (6.6,301.5) {增強前版本};
-    \end{tikzpicture}
-    \caption{三條路徑起始與影像增強前版本的熱量折外 RMSE；柱狀圖從零起算，越低越好。食材鏈的改版包含架構更動，且使用額外標註與不同選參程序。}
+    \includegraphics[width=0.96\linewidth]{figures/rmse_history.png}
+    \caption{先前起始與改進版本的熱量折外 RMSE，作為調參歷程。食材鏈仍為 Logistic＋Ridge，其改版包含比例與總重分配的架構更動；本圖不包含後續 NN 食材鏈。}
     \label{fig:results-rmse-tuning}
 \end{figure}
 
@@ -989,7 +1030,7 @@ MAE 則增加約 $0.08$ kcal；五折中有一折的熱量 RMSE
         直接 Ridge & 84.94 & 6.33 & 8.17 & 8.79 \\
         直接 NN & 84.13 & 5.92 & 7.68 & 8.07 \\
         分解 Ridge & 94.30 & 7.11 & 8.50 & 9.11 \\
-        分解 NN & 81.18 & 5.85 & 7.57 & 8.06 \\
+        分解 NN & \textbf{81.18} & \textbf{5.85} & \textbf{7.57} & \textbf{8.06} \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -1000,6 +1041,7 @@ MAE 則增加約 $0.08$ kcal；五折中有一折的熱量 RMSE
 目前測試僅有一次指定初始化，未對兩 NN 的測試差距進行顯著性推論。
 因此「本次分解 NN 數值最低」是對測試表的描述，
 不是對普遍優越性的證明。
+後續新增的 NN 食材鏈未在此首次保留測試評估，故不補入本表。
 
 \subsection{食材比例鏈的旋轉、鏡射與推論平均}
 
@@ -1082,35 +1124,98 @@ test 的 $109.75$ kcal 是後續探索數值，不與首次四模型
 本輪僅有單次分組五折，且是在先前資料開發後追加檢定，
 四項校正無法消除跨輪探索的選擇影響，仍需新的未見資料確認。
 
-\subsection{訓練集內的直接與分解方法對照}
+\subsection{三條路徑的 Ridge／NN 固定設定對照}
+\label{sec:results-six-models}
 
-先以原固定五折的共同餐點與相同四項最終指標，
-比較直接 Ridge、整餐分解 Ridge 與第一版食材鏈。
-表~\ref{tab:results-three-paths} 是 $2{,}753$ 筆訓練餐點的
-折外結果；第一版食材鏈在該實驗階段沒有使用官方測試資料。
+表~\ref{tab:results-three-paths} 補齊直接、分解與食材比例鏈
+各自的 Ridge／NN 版本。六組均使用原五折、相同 $2{,}753$ 筆餐點
+與原圖特徵；Ridge 固定 $\alpha=1000$，NN 固定 $100$ epochs，
+不與前述巢狀選參、校準或影像增強版混為同一組設定。
+食材鏈兩版共用 Logistic 的預測機率；NN 額外使用
+式~\eqref{eq:ingredient-nn-loss} 的聯合損失。
 
 \begin{table}[htbp]
     \centering
-    \caption{三條路徑在原固定五折的營養 MAE（訓練資料折外，$n=2{,}753$）。}
+    \caption{三條路徑與兩種回歸頭的固定設定折外比較（$n=2{,}753$）。熱量單位 kcal，其餘營養為 g；越低越好。}
     \label{tab:results-three-paths}
+    \small
+    \begin{tabularx}{\linewidth}{Yrrrrrr}
+        \toprule
+        方法 & $S$ & \shortstack{熱量\\MAE} & \shortstack{熱量\\RMSE}
+          & \shortstack{脂肪\\MAE} & \shortstack{碳水\\MAE} & \shortstack{蛋白質\\MAE} \\
+        \midrule
+        直接 Ridge & 0.4922 & 96.19 & 134.17 & 6.75 & 8.61 & 9.27 \\
+        分解 Ridge & 0.5524 & 113.46 & 158.21 & 8.24 & 9.21 & 9.47 \\
+        Ridge 食材鏈 & 0.5358 & 105.64 & 141.93 & 7.43 & 9.68 & 9.49 \\
+        直接 NN & 0.4615 & 91.00 & \textbf{132.93} & \textbf{6.26} & \textbf{8.09} & 8.70 \\
+        分解 NN & 0.4645 & 91.82 & 134.76 & 6.36 & 8.18 & 8.59 \\
+        NN 食材鏈 & \textbf{0.4576} & \textbf{90.44} & 134.95 & \textbf{6.26} & 8.17 & \textbf{8.33} \\
+        \bottomrule
+    \end{tabularx}
+    \par\smallskip
+    \begin{minipage}{\linewidth}\footnotesize
+    註：兩版食材鏈的分類器均為 Logistic。
+    $S$ 先以當折訓練營養標準差計分，再等權平均五折與三種子；
+    MAE／RMSE 先各種子合併五折餐點計算，再平均種子。
+    脂肪 MAE 兩個粗體值僅為四捨五入後相同。
+    \end{minipage}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.96\linewidth]{figures/comparison_method.png}
+    \caption{六組固定設定的熱量折外 RMSE。三條路徑各比較 Ridge 與 NN 回歸頭；食材分類仍共用 Logistic。此為原圖、原五折的探索性對照，不是首次保留測試或同預算的最佳模型搜尋。}
+    \label{fig:results-six-models}
+\end{figure}
+
+NN 食材鏈相對 Ridge 食材鏈的 $S$ 由 $0.5358$ 降至 $0.4576$，
+改善約 $14.58\%$；熱量 MAE／RMSE 由 $105.64/141.93$
+降至 $90.44/134.95$ kcal。
+其 $S$ 雖略低於直接與分解 NN，熱量 RMSE 仍由直接 NN 最低，
+故沒有單一方法在全部指標都最好。
+圖~\ref{fig:results-ingredient-curves} 顯示固定輪數下的訓練與驗證趨勢；
+模型依計畫使用第 $100$ 輪，未依曲線最低點改選結果。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/ingredient_nn_learning_curves.png}
+    \caption{食材 NN 的訓練／驗證曲線。粗線平均五折與三種子，細線為各折的種子平均，虛線為固定 Ridge 食材鏈的平均折驗證誤差。驗證僅監看，不參與反向傳播或選輪數。}
+    \label{fig:results-ingredient-curves}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \caption{NN 食材鏈相對三個比較模型的 $S$ 配對差。每折先平均種子，五個折差作近似修正推論；三項 $p$ 一起作 Holm 校正。}
+    \label{tab:ingredient-head-inference}
     \small
     \begin{tabular}{lrrrr}
         \toprule
-        方法 & 熱量（kcal） & 脂肪（g） & 碳水（g） & 蛋白質（g） \\
+        比較對象 & 改善率（\%） & \shortstack{改善\\折數}
+          & \shortstack{差值的個別\\近似 $95\%$ 區間} & Holm $p$ \\
         \midrule
-        直接 Ridge & 96.19 & 6.75 & 8.61 & 9.27 \\
-        整餐分解 Ridge & 110.75 & 7.96 & 9.36 & 9.70 \\
-        第一版食材鏈 & 200.20 & 10.95 & 16.87 & 16.11 \\
+        Ridge 食材鏈 & 14.58 & $5/5$ & $[-0.1125,-0.0438]$ & 0.0096 \\
+        直接 NN & 0.83 & $4/5$ & $[-0.0148,0.0072]$ & 0.6965 \\
+        分解 NN & 1.48 & $3/5$ & $[-0.0249,0.0111]$ & 0.6965 \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-第一版食材鏈的折外誤差較高，
-其重量階段未採用與兩種 Ridge 基準相同的完整選參程序，
-且使用額外食材監督；因此此表定位方法瓶頸，
-不是純架構效果或相同標註成本下的因果比較。
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/paired_ingredient_inference.png}
+    \caption{NN 食材鏈的三項事後配對對照，差值為 NN 食材鏈減比較模型。負值有利 NN 食材鏈；橫線是個別近似 $95\%$ 區間，並非同時區間。此圖使用原五折，與後述 $25$ 折損失比較不同。}
+    \label{fig:results-ingredient-inference}
+\end{figure}
 
-為使 NN 方法比較更清楚，表~\ref{tab:results-aligned}
+表~\ref{tab:ingredient-head-inference} 的近似分析支持 NN 食材鏈
+較固定 Ridge 食材鏈改善，但不足以支持其優於直接或分解 NN，
+也沒有證明三者等效。這是已反覆使用訓練資料後的探索；
+新增食材鏈未接受與先前方法相同規模的巢狀搜尋，
+且額外食材標註、損失與參數量均有不同，不能稱為純架構因果效果。
+
+\subsection{直接與分解 NN 的重複驗證損失對照}
+
+表~\ref{tab:results-aligned}
 單獨列出相同特徵、隱藏層、切分、初始化及搜尋預算下
 五次五折的成績。此表每折先平均三個初始化，
 再對 $25$ 折等權平均，與表~\ref{tab:results-test} 的測試資料
@@ -1123,9 +1228,9 @@ test 的 $109.75$ kcal 是後續探索數值，不與首次四模型
     \small
     \begin{tabular}{lcc}
         \toprule
-        方法 & 原 MSE & 內層選新增營養 MAE 權重 \\
+        方法 & 原 MSE 損失 & 加入整餐營養 MAE 損失 \\
         \midrule
-        直接 NN & 0.4744 & 0.4655 \\
+        直接 NN & 0.4744 & \textbf{0.4655} \\
         分解 NN & 0.4869 & 0.4662 \\
         \bottomrule
     \end{tabular}
@@ -1136,7 +1241,7 @@ test 的 $109.75$ kcal 是後續探索數值，不與首次四模型
 調整後「分解減直接」的配對平均差為 $+0.0007$，
 個別近似 $95\%$ 區間為 $[-0.0068,\,0.0083]$，
 四項預定對照的 Holm 調整後 $p=0.8406$。
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.90\linewidth,height=0.36\textheight,keepaspectratio]
       {figures/paired_architecture_inference.png}
@@ -1149,6 +1254,8 @@ test 的 $109.75$ kcal 是後續探索數值，不與首次四模型
 此探索性分析沒有提供分解 NN 優於直接 NN 的足夠證據，
 亦沒有證明兩者等效；分解方法另用重量標註，
 比較的是完整方法而非純架構效果。
+新食材 NN 只完成原五折，未加入此五次五折的損失搜尋，
+故不將其固定 $100$-epoch 成績填入表~\ref{tab:results-aligned}。
 
 \subsection{哪些設計改變了折外誤差}
 
@@ -1227,7 +1334,15 @@ test 的 $109.75$ kcal 是後續探索數值，不與首次四模型
     \label{fig:results-residuals}
 \end{figure}
 
-
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/oof_nn_residuals.png}
+    \caption{三種 NN 路徑在原五折 $2{,}753$ 筆訓練餐點的折外熱量殘差。
+    每點使用同一餐點的三種子平均預測；僅作視覺診斷，
+    並非表~\ref{tab:results-three-paths} 的逐種子 RMSE 彙整。
+    此圖與前圖的 $506$ 筆測試資料不同，垂直虛線均為訓練熱量 Q3。}
+    \label{fig:results-oof-residuals}
+\end{figure}
 
 食材鏈的折外診斷與上述測試診斷分屬不同資料。
 加入食材機率的第一版，平均每餐仍對缺席食材分配
@@ -1265,7 +1380,7 @@ $293.80$ g；正重量累加使總重高估，
 本研究以固定的 ResNet-18 影像特徵，比較直接預測、
 整餐重量與營養密度分解，以及食材重量推論鏈，
 探討餐點照片估計熱量、脂肪、碳水化合物與蛋白質的表現。
-結果可歸納為以下三點。
+結果可歸納為以下四點。
 
 \begin{enumerate}
     \item \textbf{四個主要模型均能預測整餐營養，
@@ -1315,6 +1430,16 @@ $293.80$ g；正重量累加使總重高估，
     故不能把改善全部歸因於資料增強或稱為獨立驗證。
     測試資料的真值替換診斷顯示重量與密度誤差都會影響結果，
     且高熱量餐有明顯低估傾向。
+
+    \newpage
+    \item \textbf{補齊 NN 食材鏈後，完整方法比較仍無全面勝出者。}
+    原五折、三種子與固定 $100$ epochs 的對照中，
+    NN 食材鏈的 $S$ 為 $0.4576$，較固定 Ridge 食材鏈改善 $14.58\%$，
+    三對照探索性 Holm $p=0.0096$。
+    然而，相對直接與分解 NN 的 $S$ 改善僅為 $0.83\%$ 與 $1.48\%$，
+    兩者校正後 $p$ 均為 $0.6965$；直接 NN 的熱量 RMSE 亦較低。
+    因此本輪支持改進固定 Ridge 食材鏈，尚未支持食材鏈普遍優於其他 NN。
+    新食材鏈沿用既有 NN 設定，未新增巢狀選參或獨立測試。
 \end{enumerate}
 
 旋轉／鏡射的 NN 補充實驗比較原始 $N$ 張與增強 $3N$ 張訓練影像，
