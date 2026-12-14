@@ -1,0 +1,67 @@
+{
+  "scope": "Earlier parameter-search / ingredient-chain redesign history, not the latest fixed-setting six-head comparison",
+  "labels": [
+    "Direct NN",
+    "Mass-density NN",
+    "Ingredient chain"
+  ],
+  "before_rmse_kcal": [
+    132.7906461907923,
+    146.59629145978946,
+    261.0079474000778
+  ],
+  "after_rmse_kcal": [
+    132.7878956174958,
+    140.950110709891,
+    141.92720411017248
+  ],
+  "decrease_percent": [
+    0.002071360728644721,
+    3.8515167700863553,
+    45.62341663389129
+  ],
+  "n_dishes": 2753,
+  "nn_initialization": "base seed 42; original grouped five-fold pooled OOF metrics",
+  "ingredient_chain": "Logistic+Ridge in both versions; direct ingredient mass -> normalized shares times predicted meal mass",
+  "augmentation": false,
+  "new_training": false,
+  "new_test_evaluation": false,
+  "sources": [
+    {
+      "before": {
+        "path": "result/head_comparison/summary.json",
+        "sha256": "1421a133edf67120e0707f0fc2934940886a239ea744b5e5bf15047670e7f88a",
+        "model": "nn_direct"
+      },
+      "after": {
+        "path": "result/head_tuning/summary.json",
+        "sha256": "ec842b6ec6b82dc55c461d6411a75c26df297c2eeccbd1f0709f9f718d437b03",
+        "model": "nn_direct"
+      }
+    },
+    {
+      "before": {
+        "path": "result/head_comparison/summary.json",
+        "sha256": "1421a133edf67120e0707f0fc2934940886a239ea744b5e5bf15047670e7f88a",
+        "model": "nn_density_mass"
+      },
+      "after": {
+        "path": "result/head_tuning/summary.json",
+        "sha256": "ec842b6ec6b82dc55c461d6411a75c26df297c2eeccbd1f0709f9f718d437b03",
+        "model": "nn_density_mass"
+      }
+    },
+    {
+      "before": {
+        "path": "result/ingredient_mass/summary.json",
+        "sha256": "1fe56a62f9635f36cc0b987d10568c8e74013b64d6d49bba9a2ca8dd54bbf834",
+        "model": "chain"
+      },
+      "after": {
+        "path": "result/ingredient_proportion/summary.json",
+        "sha256": "bbd7ee563f7c0c78e8d30190d3a1def5f0b21ff1dc9fb87da8490ed4f7f1983c",
+        "model": "proportion_chain_features"
+      }
+    }
+  ]
+}

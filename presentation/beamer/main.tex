@@ -231,11 +231,14 @@
   \end{itemize}
 \end{frame}
 
-\begin{frame}{Calorie RMSE Before Image Augmentation}
+\begin{frame}{Calorie RMSE: Tuning and Chain Redesign}
   \centering
-  \includegraphics[width=\textwidth,height=.62\textheight,keepaspectratio]{rmse_comparison.png}
-  \par\scriptsize Direct NN is nearly unchanged; mass--density NN: 146.60 $\to$ 140.95; ingredient chain: 261.01 $\to$ 141.93 kcal.
-  \par\scriptsize The first two changes are parameter searches. The ingredient-chain change also redesigned mass allocation. All numbers are training out-of-fold estimates.
+  \includegraphics[width=\textwidth,height=.52\textheight,keepaspectratio]{rmse_tuning_before_after.png}
+  \begin{itemize}\small
+    \item Direct NN is nearly unchanged. Mass--density NN RMSE decreased by 3.85\%.
+    \item Ingredient-chain RMSE decreased by 45.62\% after redesigning mass allocation.
+  \end{itemize}
+  \footnotesize Earlier search/redesign study: original five-fold OOF predictions on 2,753 train meals. NN base seed 42. The chain uses Logistic + Ridge and includes an architecture change. No augmentation or test results.
 \end{frame}
 
 \begin{frame}{Ingredient Chain: Original Nested Search}
