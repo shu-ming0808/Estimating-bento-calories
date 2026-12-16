@@ -86,7 +86,7 @@
 
   set heading(numbering: sectionnumbering)
   set math.equation(numbering: "(1)")
-  show heading: set text(font: "Microsoft JhengHei UI", weight: "bold")
+  show heading: set text(font: "DFKai-SB", weight: "bold")
 
   show link: set text(fill: rgb(content-to-string(linkcolor))) if linkcolor != none
   show ref: set text(fill: rgb(content-to-string(citecolor))) if citecolor != none
@@ -148,7 +148,7 @@
   margin: (x: 22mm, y: 22mm),
   lang: "zh",
   region: "TW",
-  font: ("PMingLiU", "Times New Roman"),
+  font: ("DFKai-SB", "Times New Roman"),
   sectionnumbering: "1.",
   linestretch: 1.22,
   title: [#strong[基於餐點影像的營養含量估計與誤差分析 \

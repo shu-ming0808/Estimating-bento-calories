@@ -2,6 +2,8 @@
 
 `paper_typst.typ` 是從目前 A4 論文製作的 Typst 版本，與 `paper.tex` 共用 `figures/` 和 `references.bib`。兩份原始檔不會自動互相同步；之後修改論文內容時，需選定主要版本，並手動核對另一份。原有 XeLaTeX 排版仍可獨立編譯。
 
+中文正文與標題使用標楷體（`DFKai-SB`，Windows 的 `kaiu.ttf`）；西文仍以襯線字型顯示。若在另一台電腦編譯，請先確認已安裝這套字型。
+
 ## VS Code 左右即時預覽
 
 1. 安裝 **Tinymist Typst** 擴充套件（`myriad-dreamin.tinymist`）。
